@@ -45,7 +45,7 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `scope show` / `validate` | | Show manifest hash, targets, approval, problems |
 | `scope approve` | `--by <name>`, `--hours <1-72>` | Approve the current manifest; interactive terminal only |
 | `scope revoke` | | Revoke approvals |
-| `test` | `--profile production-observe`, `--json` | Header and cookie review of approved origins |
+| `test` | `--profile production-observe \| staging-active`, `--json` | Header and cookie review of approved origins; ZAP spider, passive and optional active scan of approved staging origins |
 
 ## Integration and tooling
 

@@ -1,6 +1,13 @@
 # Network testing
 
-Only one profile sends traffic today: `production-observe`, a passive review of response headers and cookie flags. `staging-active` and `local-runtime` are on the roadmap and report `UNSUPPORTED`.
+Two profiles send traffic, from v0.1.5:
+
+| Profile | What it does | Decides | Targets |
+|---|---|---|---|
+| `production-observe` | one GET per origin, review of response headers and cookie flags | H-003 | any environment |
+| `staging-active` | ZAP spider and passive scan; the ZAP active scan only when the manifest allows it | M-001, D-005 | `staging` or `local` only |
+
+`local-runtime` is on the roadmap and reports `UNSUPPORTED`.
 
 ## 1. Write the scope manifest
 
@@ -31,6 +38,9 @@ limits:
   requests_per_second: 1
   max_requests_total: 20
   timeout_seconds: 10
+zap:
+  active_scan: false       # true sends ZAP attack payloads (staging-active only)
+  max_duration_minutes: 10 # limit per ZAP job
 ```
 
 Validation rejects wildcards, credentials in URLs, query strings, trailing-dot hosts, unknown fields, unsupported methods and out-of-range limits. The shipped template is deliberately invalid.
@@ -59,3 +69,36 @@ pensec test --profile production-observe
 - Cookie values are never recorded, only names and attributes.
 
 Results update control `H-003` and its findings in the latest assessment.
+
+## 4. ZAP baseline (staging-active)
+
+```sh
+pensec doctor                         # shows whether ZAP was found
+pensec test --profile staging-active
+```
+
+Install [ZAP](https://www.zaproxy.org/download/) yourself; it needs Java 17 or later. PenSec looks for `zap.sh`, `zap.bat` or `zaproxy` on `PATH`, then in the default install location, and `runtime.zap_path` in `.pensec/config.yaml` overrides both (see [[Configuration]]). PenSec never installs or downloads ZAP.
+
+What happens:
+
+- PenSec writes a ZAP automation plan with one context: the manifest targets as include paths and `excluded_paths` as exclude paths. The jobs are the spider, the passive scan, the active scan if `zap.active_scan: true`, and a JSON report.
+- ZAP runs headless with `-silent` (no update checks or other unsolicited requests) and a disposable home directory under `.pensec/private/runs/`.
+- All ZAP connections are chained to a PenSec proxy on `127.0.0.1` with a random port. The proxy terminates TLS with a throwaway certificate and sends every request through the same scope guard as `production-observe`: origin, excluded paths, `allowed_methods`, `max_requests_total`, `requests_per_second` and the address checks. PenSec checks the real target's certificate.
+- Links to other sites are refused by the guard and counted, never sent. They are not findings.
+- The guard stops after three consecutive 429 or 5xx answers.
+
+Results:
+
+| Outcome | Status |
+|---|---|
+| ZAP not installed | `BLOCKED` |
+| ZAP failed, timed out or wrote no report | `ERROR` |
+| No request reached the target | `INCONCLUSIVE` |
+| Budget exhausted or guard stopped, no confirmed alert | `INCONCLUSIVE` |
+| Alerts with high or confirmed confidence | `FAIL` |
+| Only medium or low confidence alerts | `SUSPECTED` |
+| Complete run without alerts | `PASS` for this check only |
+
+Each ZAP alert type becomes one finding per origin (`zap.<plugin id>`), with up to 20 redacted instances in its evidence. With the active scan, injection classes (SQL, command, code and template injection, XSS, path traversal, XXE and similar) go to D-005 and everything else to M-001. A complete run that no longer raises an alert marks its finding `REMEDIATED`.
+
+Allowed methods stay `GET`, `HEAD` and `OPTIONS`, so the active scan only tests what those methods reach. `staging-active` refuses a manifest with `environment: production`, and validation rejects `zap.active_scan: true` there.

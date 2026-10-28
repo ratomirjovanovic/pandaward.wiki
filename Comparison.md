@@ -26,12 +26,12 @@ These points describe documented PenSec behavior. Each one links to the page tha
 | [OSV-Scanner](https://google.github.io/osv-scanner/) | Known vulnerabilities in dependencies, matched against the OSV database | Optional adapter for control I-003. Needs network, so it runs only with `scan.allow_tool_network: true`. PenSec's built-in supply chain checks (missing lockfiles, install scripts, unpinned requirements) do not look up advisories. |
 | [Trivy](https://trivy.dev/latest/docs/) | Vulnerabilities, misconfigurations, secrets and licenses in images, filesystems, repositories and Kubernetes | Optional adapter for control J-005, using `trivy config` for IaC only. Needs `scan.allow_tool_network: true`. |
 | [CodeQL](https://codeql.github.com/docs/) | Semantic code analysis with data flow queries | Not run by PenSec. SARIF files you produce with CodeQL or another analyzer can be imported (`.pensec/sarif/` or `scan.sarif_files`, see [[Configuration]]); their results are hypotheses under R-002. PenSec's built-in code rules match single lines and do not follow data flow; on the OWASP Benchmark for Java they score 0.00 (see [BENCHMARKS.md](https://github.com/ratomirjovanovic/pensec/blob/main/docs/BENCHMARKS.md)). |
-| [ZAP](https://www.zaproxy.org/docs/) | Dynamic testing of running web applications, passive and active scans | Not integrated yet ([#13](https://github.com/ratomirjovanovic/pensec/issues/13)). PenSec's only runtime profile today is `production-observe`: a limited number of GET requests to approved origins for header and cookie review. |
+| [ZAP](https://www.zaproxy.org/docs/) | Dynamic testing of running web applications, passive and active scans | Optional runtime adapter for M-001 and D-005 (`pensec test --profile staging-active`, from v0.1.5). PenSec runs your installed ZAP with a spider, the passive scan and, if the scope manifest allows it, the active scan, and sends every ZAP request through its scope guard. It does not use ZAP's authentication, AJAX spider or API scans. See [[Network Testing]]. |
 
 ## When to use something else
 
 - **You need data flow analysis.** Use CodeQL, Semgrep or another analyzer that follows data flow, and import its SARIF into PenSec to keep the results in the ledger. PenSec's line heuristics are a first pass, not a substitute.
-- **You need dynamic testing of a running application.** Use ZAP or a similar tool under your own authorization. PenSec reports `staging-active` and ZAP tests as `UNSUPPORTED` today.
+- **You need authenticated or deep dynamic testing.** PenSec's ZAP run is unauthenticated and limited by the scope budget. Use ZAP or a similar tool directly, under your own authorization, for logged-in areas and longer scans.
 - **You need secret scanning of git history.** Run gitleaks directly on the repository history.
 - **You need a certification or a signed penetration test.** A PenSec report is an automated technical assessment, not either of these.
 

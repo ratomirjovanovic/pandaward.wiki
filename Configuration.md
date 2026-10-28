@@ -25,6 +25,8 @@ report:
   include_untested: true
 policy:
   ai_analysis: opt_in
+runtime:
+  zap_path: ""                  # ZAP launcher if not on PATH or in the default location
 hooks:
   auto_retest: true             # Claude Code Stop hook retests files edited in a turn
 ```
