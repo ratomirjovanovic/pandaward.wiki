@@ -31,6 +31,7 @@ PenSec is a local, evidence-based application security assessment engine. It run
 - [[Writing a Check]]
 - [[Benchmark and Self-Test]]
 - [[Verifying Releases]]
+- [[Comparison]]: how PenSec relates to other scanners
 - [[FAQ]]
 
 Current version: **0.1.2** ([releases](https://github.com/ratomirjovanovic/pensec/releases)).

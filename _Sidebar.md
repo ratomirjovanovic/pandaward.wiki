@@ -26,4 +26,5 @@
 - [[Writing a Check]]
 - [[Benchmark and Self-Test]]
 - [[Verifying Releases]]
+- [[Comparison]]
 - [[FAQ]]

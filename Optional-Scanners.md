@@ -11,7 +11,7 @@ PenSec uses these only if you installed them. It never downloads or installs too
 
 When a tool is missing, its control is `BLOCKED` with the reason. When it fails, the control is `ERROR` and the assessment is `INCOMPLETE`.
 
-All four adapters are `implemented_unvalidated`: their output parsers are written against the documented JSON formats but not yet exercised in CI against real tool output. Reports of mismatches are welcome.
+All four adapters are `implemented_unvalidated`. CI runs them on every pull request against gitleaks 8.30.1, semgrep 1.182.0, osv-scanner 2.7.0 and trivy 0.76.1 on the bundled vulnerable fixture and fails when an adapter does not complete or its parser misses the expected findings. Other versions may work but are not checked. Reports of mismatches are welcome.
 
 Check what is installed:
 

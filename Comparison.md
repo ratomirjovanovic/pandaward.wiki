@@ -1,0 +1,40 @@
+# Comparison
+
+PenSec does not replace the scanners below. Four of them are optional adapters: when they are installed, PenSec runs them, redacts their output and records the result in its ledger. This page says what each tool is for, how PenSec relates to it, and what PenSec does not do. Claims about other tools are limited to what their own documentation describes; follow the links to check them.
+
+## What PenSec adds
+
+These points describe documented PenSec behavior. Each one links to the page that explains it.
+
+| | PenSec | Where to check |
+|---|---|---|
+| Undecided controls | Reported as `BLOCKED`, `UNSUPPORTED`, `INCONCLUSIVE`, `ERROR` or `STALE`, never counted as secure | [[Coverage and Statuses]] |
+| Coverage | Decisive coverage = (`PASS` + `FAIL`) / applicable controls; zero after files change until you re-scan | [[Coverage and Statuses]] |
+| Finding lifecycle | Fingerprinted across runs; `REMEDIATED` only after the check runs again and no longer sees the problem | [[Findings Lifecycle]], [[Retest and Delta]] |
+| Evidence | Redacted, SHA-256 addressed records; bundles can be verified by a reviewer | [[Evidence Bundles]] |
+| Secrets in output | Masked before they are stored, printed, reported or returned to a model | [[Safety Model]] |
+| Cross-domain links | Edges such as `BC1` (identity to authorization) created from shared assets, with their own status | [[Cross-Domain Edges]] |
+| Network access | None in the passive profile; network tests need a scope manifest approved from an interactive terminal | [[Network Testing]] |
+| Claude Code | Skills, read-only agents, hooks and an MCP server over the same engine | [[Claude Code Plugin]] |
+
+## Tool by tool
+
+| Tool | What it is for (per its docs) | How PenSec relates |
+|---|---|---|
+| [Gitleaks](https://github.com/gitleaks/gitleaks) | Finding secrets in git history, directories and files | Optional adapter for control E-005. PenSec runs `detect --no-git --redact`, so it scans the working tree, not history. Its own 16 built-in secret formats run without gitleaks. |
+| [Semgrep](https://semgrep.dev/docs/) | Rule-based static analysis for many languages | Optional adapter for control D-006. Runs PenSec's bundled offline rules plus your own; `--config auto` is refused because it sends project metadata. |
+| [OSV-Scanner](https://google.github.io/osv-scanner/) | Known vulnerabilities in dependencies, matched against the OSV database | Optional adapter for control I-003. Needs network, so it runs only with `scan.allow_tool_network: true`. PenSec's built-in supply chain checks (missing lockfiles, install scripts, unpinned requirements) do not look up advisories. |
+| [Trivy](https://trivy.dev/latest/docs/) | Vulnerabilities, misconfigurations, secrets and licenses in images, filesystems, repositories and Kubernetes | Optional adapter for control J-005, using `trivy config` for IaC only. Needs `scan.allow_tool_network: true`. |
+| [CodeQL](https://codeql.github.com/docs/) | Semantic code analysis with data flow queries | Not integrated. PenSec's built-in code rules match single lines and do not follow data flow; on the OWASP Benchmark for Java they score 0.00 (see [BENCHMARKS.md](https://github.com/ratomirjovanovic/pensec/blob/main/docs/BENCHMARKS.md)). Use a data flow analyzer for injection findings; PenSec can upload SARIF next to it in CI. |
+| [ZAP](https://www.zaproxy.org/docs/) | Dynamic testing of running web applications, passive and active scans | Not integrated yet ([#13](https://github.com/ratomirjovanovic/pensec/issues/13)). PenSec's only runtime profile today is `production-observe`: a limited number of GET requests to approved origins for header and cookie review. |
+
+## When to use something else
+
+- **You need data flow analysis.** Use CodeQL, Semgrep or another analyzer that follows data flow. PenSec's line heuristics are a first pass, not a substitute.
+- **You need dynamic testing of a running application.** Use ZAP or a similar tool under your own authorization. PenSec reports `staging-active` and ZAP tests as `UNSUPPORTED` today.
+- **You need secret scanning of git history.** Run gitleaks directly on the repository history.
+- **You need a certification or a signed penetration test.** A PenSec report is an automated technical assessment, not either of these.
+
+## Maturity
+
+PenSec is alpha software. All adapters are `implemented_unvalidated`; the optional tool adapters are checked in CI against specific versions of each tool (listed in the [README](https://github.com/ratomirjovanovic/pensec#what-it-checks)). `pensec capabilities` prints each adapter's maturity, and [[Benchmark and Self-Test]] explains how the built-in rules are measured.
