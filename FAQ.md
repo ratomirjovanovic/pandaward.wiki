@@ -10,7 +10,7 @@ Plugin: `/plugin marketplace update pensec` and restart. CLI: download the new r
 No. It reports what it decided, with evidence, and lists what it did not decide.
 
 **Why is coverage so low?**
-Many important controls (authorization, business logic, session handling) cannot be decided from source alone. PenSec reports them as `BLOCKED` or `UNSUPPORTED` instead of pretending. Use `/pensec:review` for manual-assisted review.
+Many important controls (authorization, business logic, session handling) cannot be decided from source alone. PenSec reports them as `BLOCKED` or `UNSUPPORTED` instead of pretending. The guided assessment (`/pensec:start`) has read-only specialist agents review those areas; `/pensec:review` runs that review on its own.
 
 **Does it send my code anywhere?**
 No. The CLI makes no network requests in the passive profile. If you use the Claude Code plugin, Claude reads what the skills and tools return, which is redacted.

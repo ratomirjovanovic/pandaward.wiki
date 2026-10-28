@@ -15,7 +15,11 @@ Changed files come from two sources:
 
 `retest` always compares hashes. Only the short summary that the plugin shows at session start limits the time it spends hashing; when it stops early it says so and points to `pensec status`.
 
-Run `pensec retest` without `--changed` for a full re-scan. In Claude Code, `/pensec:retest` does the targeted retest and summarizes the result.
+Run `pensec retest` without `--changed` for a full re-scan.
+
+## In Claude Code
+
+You do not need to run it. When Claude finishes a turn that edited files, the Stop hook runs the same changed-only retest, bounded at 40 seconds, and hands new or reopened findings back to Claude, which explains them and offers a fix. A clean retest stays silent. Claude also retests after each step it applies from the fix plan. `/pensec:retest` is still there for a retest on request. See [[Claude Code Plugin]] for the limits and `hooks.auto_retest` in [[Configuration]] to turn it off.
 
 ## What counts as fixed
 

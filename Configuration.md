@@ -25,9 +25,13 @@ report:
   include_untested: true
 policy:
   ai_analysis: opt_in
+hooks:
+  auto_retest: true             # Claude Code Stop hook retests files edited in a turn
 ```
 
 Unknown keys are rejected, so a misspelled setting fails loudly instead of being ignored. The list of excluded directories above is shortened; `pensec init` writes the full default list.
+
+`hooks.auto_retest` only affects the Claude Code plugin. With `false`, edited files are still marked stale, but nothing is retested until you or Claude run a retest. A missing `hooks` section means `true`. Older pensec binaries reject the `hooks` key, so update the CLI together with the plugin.
 
 Removing an adapter from `scan.adapters` makes its controls `BLOCKED` with the reason "disabled in config".
 

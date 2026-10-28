@@ -12,7 +12,9 @@ pensec fix-plan   # ordered remediation
 pensec report     # .pensec/reports/*.html, .md, .json, .sarif
 ```
 
-In Claude Code the same flow is `/pensec:init`, `/pensec:plan`, `/pensec:scan`, `/pensec:review`, `/pensec:fix-plan`, `/pensec:report`. You can also just ask, for example "scan this project with PenSec" or "what did PenSec not test?".
+`pensec assess` runs init, scan and reports in one step.
+
+In Claude Code there is nothing to type beyond asking Claude to check the project's security, or `/pensec:start`. Claude runs the whole assessment, asks one question at the end and carries out what you choose, retesting after every fix and after later edits. See [Hands-free use](Claude-Code-Plugin#hands-free-use).
 
 ## Reading the scan output
 

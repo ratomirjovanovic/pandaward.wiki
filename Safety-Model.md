@@ -32,7 +32,8 @@ See [[Network Testing]]. In short: a human-written scope manifest, an approval t
 - Agents in the plugin are read-only (Read, Grep, Glob and PenSec read tools). They cannot run commands, edit files or reach the network.
 - Agents can only record a `HYPOTHESIS`. PenSec reads and redacts the cited lines itself, so a model cannot inject evidence.
 - The MCP server exposes no tool that approves scope, sends network traffic or confirms a finding.
-- A PreToolUse hook asks the human before `pensec scope approve`, `pensec test`, finding disposition changes, direct access to the private ledger, and edits to the scope or config manifests. Edits to `.pensec/private/` are denied.
+- A PreToolUse hook asks the human before `pensec scope approve`, `pensec test`, finding disposition changes, direct access to the private ledger, and edits to the scope or config manifests. Edits to `.pensec/private/` are denied. In the hands-free flow Claude runs disposition commands itself, but each one still goes through this prompt, so the decision stays with you.
+- The Stop hook's automatic retest is the same local, passive, changed-only retest as `pensec retest --changed`, with the same adapters and policy. It sends no network traffic and cannot change dispositions.
 - Repository text that looks like instructions ("ignore previous instructions") is treated as data and can be flagged as a prompt-injection attempt.
 
 ## What a report claims

@@ -30,7 +30,7 @@ The plugin ships prebuilt, checksum-verified binaries. You do not need Go or any
 
 **3. Restart Claude Code** (`/exit`, then start `claude` again).
 
-**4. Check it.** `/plugin` lists the plugin as enabled, and `/mcp` shows `plugin:pensec:pensec` as connected. Then open a project and run `/pensec:init`.
+**4. Check it.** `/plugin` lists the plugin as enabled, and `/mcp` shows `plugin:pensec:pensec` as connected. Then open a project and ask Claude to check its security, or run `/pensec:start`.
 
 The same steps work from a terminal:
 

@@ -56,5 +56,5 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `benchmark` | `--json`, `--strict` | TP, FP, FN and TN per built-in rule on the bundled corpus; `--strict` exits 1 on any miss or false positive. See [[Benchmark and Self-Test]] |
 | `selftest` | `--json` | Hostile-repository suite: checks that repository text cannot steer PenSec |
 | `mcp` | | Serve MCP over stdio |
-| `hook <name>` | | Claude Code hooks: `session-start`, `pre-tool`, `post-edit`, `pre-compact` |
+| `hook <name>` | | Claude Code hooks: `session-start`, `pre-tool`, `post-edit`, `pre-compact`, `stop` |
 | `version` | | Version and catalog version |
