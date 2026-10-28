@@ -3,14 +3,17 @@
 **Getting started**
 - [[Installation]]
 - [[Quick Start]]
+- [[Troubleshooting]]
 - [[Safety Model]]
 
 **Using**
 - [[CLI Reference]]
 - [[Claude Code Plugin]]
 - [[Findings Lifecycle]]
+- [[Retest and Delta]]
 - [[Coverage and Statuses]]
 - [[Reports]]
+- [[Evidence Bundles]]
 - [[Network Testing]]
 - [[Configuration]]
 - [[CI Integration]]
@@ -21,4 +24,6 @@
 - [[Optional Scanners]]
 - [[Architecture]]
 - [[Writing a Check]]
+- [[Benchmark and Self-Test]]
+- [[Verifying Releases]]
 - [[FAQ]]

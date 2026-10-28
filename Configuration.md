@@ -26,6 +26,10 @@ policy:
   ai_analysis: opt_in
 ```
 
+Unknown keys are rejected, so a misspelled setting fails loudly instead of being ignored. The list of excluded directories above is shortened; `pensec init` writes the full default list.
+
 Removing an adapter from `scan.adapters` makes its controls `BLOCKED` with the reason "disabled in config".
 
-A local semgrep rule directory at `.pensec/semgrep/` is picked up automatically.
+A local semgrep rule directory at `.pensec/semgrep/` is picked up automatically, in addition to PenSec's bundled offline rules.
+
+The format of this file is frozen as schema v1; see [Schemas and compatibility](https://github.com/ratomirjovanovic/pensec/blob/main/docs/SCHEMAS.md).

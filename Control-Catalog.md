@@ -1,6 +1,6 @@
 # Control catalog
 
-Catalog version `2026.10-m1`. Generated from `pensec capabilities --json`.
+Catalog version `2026.10-m2`. Generated from `pensec capabilities --json`.
 
 ## Domains
 
@@ -54,7 +54,7 @@ Control titles are narrow on purpose: `PASS` means exactly what the title says a
 | `D-003` | D | static | No SQL statements built by string concatenation or interpolation | `code` | CWE-89 |
 | `D-004` | D | static | No unsafe deserialization APIs on untrusted data | `code` | CWE-502 |
 | `D-005` | D | runtime | Injection probes executed against approved target | `web` |  |
-| `D-006` | D | external | Semgrep rule pack reports no findings | `code` |  |
+| `D-006` | D | external | Semgrep data-flow rules (SSRF, path traversal, template injection) and project rules report no findings | `code` |  |
 | `E-001` | E | static | No high-confidence secret patterns in repository files | `any` | CWE-798 |
 | `E-002` | E | static | Environment and credential files are not tracked in git | `git` | CWE-538 |
 | `E-003` | E | static | TLS certificate verification is not disabled in code | `code` | CWE-295 |

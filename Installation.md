@@ -1,48 +1,124 @@
 # Installation
 
-## Requirements
+PenSec is one self-contained binary. Pick the way that fits you:
 
-- Go 1.23 or later to build from source
-- git (optional, used read-only to list tracked files and HEAD)
-- Claude Code, if you want the plugin
+| You want | Use |
+|---|---|
+| PenSec inside Claude Code (skills, agents, hooks, MCP) | [Claude Code plugin](#claude-code-plugin) |
+| A command-line tool, or PenSec in CI | [Prebuilt binary](#prebuilt-binary) or [go install](#go-install) |
+| To change PenSec itself | [Build from source](#build-from-source) |
 
-## Build the CLI
+The current version is **0.1.2**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pensec/releases).
+
+## Claude Code plugin
+
+The plugin ships prebuilt, checksum-verified binaries. You do not need Go or any other tool.
+
+**1. Add the marketplace** (once per machine). In Claude Code, type:
+
+```text
+/plugin marketplace add ratomirjovanovic/pensec
+```
+
+**2. Install the plugin for your system:**
+
+```text
+/plugin install pensec@pensec              # macOS and Linux (amd64, arm64)
+/plugin install pensec-windows@pensec      # Windows (amd64)
+```
+
+**3. Restart Claude Code** (`/exit`, then start `claude` again).
+
+**4. Check it.** `/plugin` lists the plugin as enabled, and `/mcp` shows `plugin:pensec:pensec` as connected. Then open a project and run `/pensec:init`.
+
+The same steps work from a terminal:
+
+```sh
+claude plugin marketplace add ratomirjovanovic/pensec
+claude plugin install pensec-windows@pensec    # or pensec@pensec on macOS and Linux
+```
+
+### Updating the plugin
+
+```text
+/plugin marketplace update pensec
+```
+
+Then restart Claude Code. `/plugin` shows the installed version.
+
+### Removing the plugin
+
+```text
+/plugin uninstall pensec-windows@pensec        # or pensec@pensec
+/plugin marketplace remove pensec
+```
+
+Your projects keep their `.pensec/` directories; delete them yourself if you no longer need the results.
+
+If any step fails, see [[Troubleshooting]].
+
+## Prebuilt binary
+
+Each release has binaries for Linux and macOS (amd64 and arm64) and Windows (amd64), plus `SHA256SUMS`. Release links name the version, because 0.x releases are marked as prereleases and `releases/latest` does not point to them.
+
+### Linux and macOS
+
+```sh
+v=v0.1.2
+os=linux        # or darwin
+arch=amd64      # or arm64
+curl -fLO https://github.com/ratomirjovanovic/pensec/releases/download/$v/pensec-$os-$arch
+curl -fLO https://github.com/ratomirjovanovic/pensec/releases/download/$v/SHA256SUMS
+grep " pensec-$os-$arch\$" SHA256SUMS | sha256sum -c    # macOS: ... | shasum -a 256 -c; must print OK
+chmod +x pensec-$os-$arch
+sudo mv pensec-$os-$arch /usr/local/bin/pensec
+pensec version
+```
+
+### Windows (PowerShell)
+
+```powershell
+$v = "v0.1.2"
+Invoke-WebRequest https://github.com/ratomirjovanovic/pensec/releases/download/$v/pensec-windows-amd64.exe -OutFile pensec.exe
+Invoke-WebRequest https://github.com/ratomirjovanovic/pensec/releases/download/$v/SHA256SUMS -OutFile SHA256SUMS
+(Get-FileHash pensec.exe).Hash.ToLower()
+Select-String pensec-windows-amd64.exe SHA256SUMS   # the two hashes must match
+.\pensec.exe version
+```
+
+Move `pensec.exe` to a folder on your `PATH` so you can run `pensec` from any project.
+
+Checksums, signed build provenance and the SBOM can be verified as described in [[Verifying Releases]].
+
+## go install
+
+With Go 1.23 or later:
+
+```sh
+go install github.com/ratomirjovanovic/pensec/cmd/pensec@latest
+pensec version
+```
+
+The binary lands in `$(go env GOPATH)/bin`; make sure that directory is on your `PATH`.
+
+## Build from source
 
 ```sh
 git clone https://github.com/ratomirjovanovic/pensec
 cd pensec
 go build -o bin/pensec ./cmd/pensec          # Linux and macOS
 go build -o bin/pensec.exe ./cmd/pensec      # Windows
+go test ./...
 ```
 
-Put `bin/` on your PATH, or call the binary by path. Check the build:
-
-```sh
-pensec version
-pensec doctor
-```
-
-You can also install with `go install github.com/ratomirjovanovic/pensec/cmd/pensec@latest`.
-
-## Install the Claude Code plugin
-
-From the marketplace in this repository:
-
-```text
-/plugin marketplace add ratomirjovanovic/pensec
-/plugin install pensec@pensec
-```
-
-Or load a local checkout for development:
-
-```sh
-claude --plugin-dir /path/to/pensec
-```
-
-The plugin's hooks and MCP server run `bin/pensec` inside the plugin directory, and Claude Code puts that directory on the Bash tool's PATH. Until prebuilt binaries ship ([issue #4](https://github.com/ratomirjovanovic/pensec/issues/4)), build the binary into the plugin's `bin/` directory as shown above. If the binary is missing, the hooks fail without blocking Claude Code, and the `/pensec:*` skills report the error.
-
-Validate a checkout with `claude plugin validate .`.
+To load a checkout as a plugin while developing, build the binary into `bin/` as above and run `claude --plugin-dir /path/to/pensec`. Validate plugin changes with `claude plugin validate .`.
 
 ## Optional scanners
 
-PenSec never installs or downloads tools. See [[Optional Scanners]] for what each adds and its network needs.
+PenSec works without any other tool. If gitleaks, semgrep, osv-scanner or trivy are installed, it uses them for extra controls. It never installs or downloads them. `pensec doctor` shows what it found; see [[Optional Scanners]].
+
+## Requirements
+
+- No runtime dependencies. git is optional and only used read-only to list tracked files and the current commit.
+- Claude Code for the plugin.
+- Go 1.23 or later only for `go install` or source builds.

@@ -15,10 +15,13 @@ jobs:
       - uses: actions/checkout@<sha> # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-go@<sha> # v5
-        with:
-          go-version: '1.23'
-      - run: go install github.com/ratomirjovanovic/pensec/cmd/pensec@latest
+      - name: Install PenSec
+        run: |
+          v=v0.1.2
+          curl -fsSLO https://github.com/ratomirjovanovic/pensec/releases/download/$v/pensec-linux-amd64
+          curl -fsSLO https://github.com/ratomirjovanovic/pensec/releases/download/$v/SHA256SUMS
+          sha256sum --ignore-missing -c SHA256SUMS
+          install -m 0755 pensec-linux-amd64 /usr/local/bin/pensec
       - run: pensec init
       - run: pensec scan --fail-on high
       - if: always()
@@ -28,6 +31,8 @@ jobs:
         with:
           sarif_file: pensec-report
 ```
+
+Pin the version and check the checksum, as above, so a CI run never picks up an unreviewed binary. `go install github.com/ratomirjovanovic/pensec/cmd/pensec@v0.1.2` with `actions/setup-go` works as well.
 
 `--fail-on` counts only open findings that are not hypotheses. Exit code 4 means the gate was reached; 1 means an error.
 

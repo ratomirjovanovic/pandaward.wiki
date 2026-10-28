@@ -44,6 +44,8 @@ pensec scope approve --by "Jane Doe" --hours 8
 
 Approval works only from an interactive terminal and asks you to type a code derived from the manifest's SHA-256. Any edit to the manifest invalidates it. `pensec scope revoke` cancels approvals.
 
+Approvals are also bound to a per-user key outside the project (`pensec/approval.key` in your user configuration directory). A scope file or ledger that arrives with a repository, a bundle or a copied `.pensec/` directory therefore never counts as approved; approve again on the machine that runs the test.
+
 ## 3. Run
 
 ```sh

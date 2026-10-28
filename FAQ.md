@@ -1,5 +1,11 @@
 # FAQ
 
+**How do I install it?**
+In Claude Code: `/plugin marketplace add ratomirjovanovic/pensec`, then `/plugin install pensec@pensec` (macOS, Linux) or `/plugin install pensec-windows@pensec` (Windows), then restart. Without Claude Code, download a binary from the releases page. See [[Installation]]; for errors see [[Troubleshooting]].
+
+**How do I update?**
+Plugin: `/plugin marketplace update pensec` and restart. CLI: download the new release binary or run `go install ...@latest` again. Existing `.pensec/` ledgers are migrated automatically.
+
 **Does PenSec prove my application is secure?**
 No. It reports what it decided, with evidence, and lists what it did not decide.
 
@@ -19,4 +25,7 @@ Code heuristics skip test, fixture and example paths and say so in the run detai
 Yes, AGPL-3.0-only. Commercial licensing is available for uses that cannot meet the AGPL terms.
 
 **Which platforms?**
-Linux, macOS and Windows; CI runs on all three.
+Linux and macOS on amd64 and arm64, Windows on amd64. CI runs on all three systems.
+
+**How do I know a binary is genuine?**
+Check it against `SHA256SUMS` and its signed build provenance; see [[Verifying Releases]].

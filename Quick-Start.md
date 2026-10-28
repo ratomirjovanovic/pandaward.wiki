@@ -1,17 +1,18 @@
 # Quick start
 
-Run these in the root of a project you own or are authorized to assess.
+Install PenSec first ([[Installation]]). Then run these in the root of a project you own or are authorized to assess.
 
 ```sh
 pensec init       # creates .pensec/ and prints what the inventory found
 pensec plan       # which controls apply, which are automated, which need a human
+pensec routes     # entrypoints PenSec discovered, with file and line
 pensec scan       # passive scan
 pensec findings   # open findings, confirmed first
 pensec fix-plan   # ordered remediation
 pensec report     # .pensec/reports/*.html, .md, .json, .sarif
 ```
 
-In Claude Code the same flow is `/pensec:init`, `/pensec:plan`, `/pensec:scan`, `/pensec:review`, `/pensec:fix-plan`, `/pensec:report`.
+In Claude Code the same flow is `/pensec:init`, `/pensec:plan`, `/pensec:scan`, `/pensec:review`, `/pensec:fix-plan`, `/pensec:report`. You can also just ask, for example "scan this project with PenSec" or "what did PenSec not test?".
 
 ## Reading the scan output
 
@@ -33,10 +34,11 @@ Decisive coverage: 18/32 applicable controls (56%). Edges: 4 (0 verified, 1 fail
 
 ```sh
 # edit the code
-pensec retest
+pensec retest --changed   # re-run only what the changes affect
+pensec diff               # what changed between the last two assessments
 ```
 
-`retest` lists changed files, re-runs the passive scan and reports remediated, reopened and new findings. A finding becomes `REMEDIATED` only when the check that found it runs again successfully and no longer sees it.
+`retest` lists changed files, re-runs the scan and reports remediated, reopened and new findings. A finding becomes `REMEDIATED` only when the check that found it runs again successfully and no longer sees it. See [[Retest and Delta]].
 
 ## Files PenSec creates
 

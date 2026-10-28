@@ -29,6 +29,10 @@ flowchart TB
 | `report` | HTML, Markdown, JSON, SARIF, CSV |
 | `mcp` | Model Context Protocol server |
 | `hooks` | Claude Code lifecycle hooks |
+| `bundle` | Evidence bundle export and verification |
+| `benchmark` | Rule corpus and TP/FP/FN/TN measurement |
+| `adversarial` | Hostile-repository self-test |
+| `schema` | Golden test that pins every public format |
 
 ## Adapter contract
 
@@ -46,4 +50,4 @@ The engine runs each adapter in isolation (a panic becomes `ERROR`), maps signal
 
 ## Ledger tables
 
-`projects`, `assessments`, `assets`, `file_hashes`, `controls`, `edges`, `runs`, `findings`, `evidence`, `events`, `stale_files`, `approvals`. Every state change appends an event.
+`meta`, `projects`, `assessments`, `assets`, `file_hashes`, `controls`, `edges`, `runs`, `findings`, `evidence`, `events`, `stale_files`, `approvals`, `observations`. Every state change appends an event. The schema changes only through new migrations; published migrations are never edited.

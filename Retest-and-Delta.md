@@ -1,0 +1,41 @@
+# Retest and delta
+
+## After a fix
+
+```sh
+pensec retest --changed
+```
+
+PenSec lists the files changed since the last assessment and works out which controls they can affect. Only the adapters behind those controls run again. The others are reported as `CARRIED` and keep their previous decisions, so a one-line fix does not cost a full scan.
+
+Changed files come from two sources:
+
+- edits made through Claude Code, recorded by the PostToolUse hook
+- content hashes, so edits made in another editor or by `git pull` are found too
+
+`retest` always compares hashes. Only the short summary that the plugin shows at session start limits the time it spends hashing; when it stops early it says so and points to `pensec status`.
+
+Run `pensec retest` without `--changed` for a full re-scan. In Claude Code, `/pensec:retest` does the targeted retest and summarizes the result.
+
+## What counts as fixed
+
+A finding becomes `REMEDIATED` only when the adapter that found it ran again successfully and no longer sees it. If that adapter was skipped, failed or timed out, the finding stays open and is marked `STALE`. See [[Findings Lifecycle]].
+
+## Delta between assessments
+
+```sh
+pensec diff                 # previous assessment -> latest
+pensec diff asmt_0003 asmt_0007
+pensec diff --json
+```
+
+| Category | Meaning |
+|---|---|
+| new | observed in the later assessment and never before |
+| reopened | observed in the later assessment, not in the earlier one, but seen at some point before it |
+| remediated | observed in the earlier assessment; its check completed in the later one and no longer sees it |
+| stale | observed in the earlier assessment; its check did not complete in the later one, so nothing is known |
+| waived | marked false positive or accepted risk between the two assessments |
+| unchanged | observed in both |
+
+Findings are matched by fingerprint (rule, file, stable key and the normalized redacted line), so moving code does not show up as one fix and one new finding.
