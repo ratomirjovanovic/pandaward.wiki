@@ -25,6 +25,18 @@ Restart Claude Code after installing or updating. `/plugin` should list the plug
 **Wrong plugin for the platform**
 `pensec@pensec` contains Linux and macOS binaries and a shell launcher; on Windows install `pensec-windows@pensec` instead. Uninstall the wrong one with `/plugin uninstall`.
 
+**Windows: the MCP server does not connect after an update, and `/plugin` shows an old `pensec-windows`**
+Both plugins are installed: `pensec@pensec` (new, but without a Windows binary) and `pensec-windows@pensec` (still on the old version). Keep only the Windows plugin and bring it up to date:
+
+```text
+/plugin uninstall pensec@pensec
+/plugin marketplace update pensec
+/plugin uninstall pensec-windows@pensec
+/plugin install pensec-windows@pensec
+```
+
+Restart Claude Code. `/plugin` should list only `pensec-windows` with the current version, and `/mcp` should show `plugin:pensec:pensec` as connected. To avoid falling behind again, turn on auto-update for the `pensec` marketplace (see [[Installation]]).
+
 ## CLI
 
 **`project not initialized: run pensec init first`**

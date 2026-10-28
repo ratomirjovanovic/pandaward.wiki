@@ -4,7 +4,13 @@
 In Claude Code: `/plugin marketplace add ratomirjovanovic/pensec`, then `/plugin install pensec@pensec` (macOS, Linux) or `/plugin install pensec-windows@pensec` (Windows), then restart. Without Claude Code, download a binary from the releases page. See [[Installation]]; for errors see [[Troubleshooting]].
 
 **How do I update?**
-Plugin: `/plugin marketplace update pensec` and restart. CLI: download the new release binary or run `go install ...@latest` again. Existing `.pensec/` ledgers are migrated automatically.
+Plugin: turn on auto-update for the `pensec` marketplace in `/plugin`, or run `/plugin marketplace update pensec` and `claude plugin update pensec-windows@pensec` (`pensec@pensec` on macOS and Linux), then restart. CLI: `brew upgrade pensec`, `scoop update pensec`, a new release binary, or `go install ...@latest` again. Existing `.pensec/` ledgers are migrated automatically. See [[Installation]].
+
+**Does PenSec update itself?**
+No. PenSec makes no network requests of its own, so it never checks for new versions. Claude Code, Homebrew, Scoop or winget do the updating.
+
+**How do I remove it completely?**
+Uninstall the plugin or package, then delete `.pensec/` in each project and, if you want, the approval key in your user config directory. The Uninstalling section of [[Installation]] lists every step and every file.
 
 **Does PenSec prove my application is secure?**
 No. It reports what it decided, with evidence, and lists what it did not decide.
