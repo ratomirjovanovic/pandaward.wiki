@@ -19,6 +19,7 @@ scan:
   semgrep_config: ""            # local rules path, or a registry pack with allow_tool_network
   adapters: [builtin-inventory, builtin-secrets, builtin-code, builtin-cicd, builtin-infra,
              builtin-supply, builtin-mobile, gitleaks, semgrep, osv-scanner, trivy]
+  sarif_files: []               # extra SARIF files to import, relative to the project root
 report:
   formats: [html, markdown, json, sarif]
   include_untested: true
@@ -31,5 +32,7 @@ Unknown keys are rejected, so a misspelled setting fails loudly instead of being
 Removing an adapter from `scan.adapters` makes its controls `BLOCKED` with the reason "disabled in config".
 
 A local semgrep rule directory at `.pensec/semgrep/` is picked up automatically, in addition to PenSec's bundled offline rules.
+
+SARIF 2.1.0 files in `.pensec/sarif/*.sarif` and the paths in `scan.sarif_files` are imported on every scan. PenSec never runs the tools that produced them. Imported results are hypotheses under control R-002, with snippets read and redacted from your files rather than taken from the SARIF.
 
 The format of this file is frozen as schema v1; see [Schemas and compatibility](https://github.com/ratomirjovanovic/pensec/blob/main/docs/SCHEMAS.md).

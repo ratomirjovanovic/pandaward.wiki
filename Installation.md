@@ -5,10 +5,11 @@ PenSec is one self-contained binary. Pick the way that fits you:
 | You want | Use |
 |---|---|
 | PenSec inside Claude Code (skills, agents, hooks, MCP) | [Claude Code plugin](#claude-code-plugin) |
-| A command-line tool, or PenSec in CI | [Prebuilt binary](#prebuilt-binary) or [go install](#go-install) |
+| A command-line tool | [Homebrew or Scoop](#package-managers), a [prebuilt binary](#prebuilt-binary) or [go install](#go-install) |
+| PenSec in CI or before each commit | [[CI Integration]] |
 | To change PenSec itself | [Build from source](#build-from-source) |
 
-The current version is **0.1.2**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pensec/releases).
+The current version is **0.1.3**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pensec/releases).
 
 ## Claude Code plugin
 
@@ -57,6 +58,24 @@ Your projects keep their `.pensec/` directories; delete them yourself if you no 
 
 If any step fails, see [[Troubleshooting]].
 
+## Package managers
+
+The PenSec repository is also a Homebrew tap and a Scoop bucket. Both check the download against the SHA-256 in the manifest.
+
+```sh
+# macOS and Linux
+brew tap ratomirjovanovic/pensec https://github.com/ratomirjovanovic/pensec
+brew install ratomirjovanovic/pensec/pensec
+```
+
+```powershell
+# Windows
+scoop bucket add pensec https://github.com/ratomirjovanovic/pensec
+scoop install pensec/pensec
+```
+
+Update with `brew upgrade pensec` or `scoop update pensec`.
+
 ## Prebuilt binary
 
 Each release has binaries for Linux and macOS (amd64 and arm64) and Windows (amd64), plus `SHA256SUMS`. Release links name the version, because 0.x releases are marked as prereleases and `releases/latest` does not point to them.
@@ -64,7 +83,7 @@ Each release has binaries for Linux and macOS (amd64 and arm64) and Windows (amd
 ### Linux and macOS
 
 ```sh
-v=v0.1.2
+v=v0.1.3
 os=linux        # or darwin
 arch=amd64      # or arm64
 curl -fLO https://github.com/ratomirjovanovic/pensec/releases/download/$v/pensec-$os-$arch
@@ -78,7 +97,7 @@ pensec version
 ### Windows (PowerShell)
 
 ```powershell
-$v = "v0.1.2"
+$v = "v0.1.3"
 Invoke-WebRequest https://github.com/ratomirjovanovic/pensec/releases/download/$v/pensec-windows-amd64.exe -OutFile pensec.exe
 Invoke-WebRequest https://github.com/ratomirjovanovic/pensec/releases/download/$v/SHA256SUMS -OutFile SHA256SUMS
 (Get-FileHash pensec.exe).Hash.ToLower()
