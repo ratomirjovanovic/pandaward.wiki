@@ -5,7 +5,7 @@ Two profiles send traffic, from v0.1.5:
 | Profile | What it does | Decides | Targets |
 |---|---|---|---|
 | `production-observe` | one GET per origin, review of response headers and cookie flags | H-003 | any environment |
-| `staging-active` | ZAP spider and passive scan; the ZAP active scan only when the manifest allows it | M-001, D-005 | `staging` or `local` only |
+| `staging-active` | authorization checks with test identities, then a ZAP spider and passive scan; the ZAP active scan only when the manifest allows it | C-001, C-002, B-004, M-001, D-005 | `staging` or `local` only |
 
 `local-runtime` is on the roadmap and reports `UNSUPPORTED`.
 
@@ -101,4 +101,71 @@ Results:
 
 Each ZAP alert type becomes one finding per origin (`zap.<plugin id>`), with up to 20 redacted instances in its evidence. With the active scan, injection classes (SQL, command, code and template injection, XSS, path traversal, XXE and similar) go to D-005 and everything else to M-001. A complete run that no longer raises an alert marks its finding `REMEDIATED`.
 
-Allowed methods stay `GET`, `HEAD` and `OPTIONS`, so the active scan only tests what those methods reach. `staging-active` refuses a manifest with `environment: production`, and validation rejects `zap.active_scan: true` there.
+Allowed methods stay `GET`, `HEAD` and `OPTIONS`, so the active scan only tests what those methods reach.
+
+## 5. Authorization checks (staging-active)
+
+`staging-active` runs the manifest's authorization checks before ZAP, through the same guard and budget. You need test accounts on the staging system and objects or routes that exist for the test.
+
+```yaml
+identities:
+  - name: alice
+    tenant: acme
+    header: Authorization
+    value_env: PENSEC_ID_ALICE
+  - name: bob
+    tenant: beta
+    header: Authorization
+    value_env: PENSEC_ID_BOB
+  - name: carol                 # an admin of acme
+    tenant: acme
+    header: Authorization
+    value_env: PENSEC_ID_CAROL
+  - name: alice-logged-out      # a token taken before logout
+    tenant: acme
+    header: Authorization
+    value_env: PENSEC_ID_OLD
+    revoked: true
+authorization_checks:
+  - name: acme invoice
+    kind: object                # decides C-001
+    method: GET
+    path: /api/invoices/inv_acme_1
+    allowed: [alice, carol]
+  - name: user admin
+    kind: function              # decides C-002
+    method: GET
+    path: /admin/users
+    allowed: [carol]
+```
+
+Set the credentials in your own terminal, then run the test:
+
+```sh
+export PENSEC_ID_ALICE="Bearer eyJ..."      # PowerShell: $env:PENSEC_ID_ALICE = "Bearer eyJ..."
+export PENSEC_ID_BOB="Bearer eyJ..."
+export PENSEC_ID_CAROL="Bearer eyJ..."
+export PENSEC_ID_OLD="Bearer eyJ..."
+pensec test --profile staging-active
+```
+
+The variable holds the full header value, for example `Bearer <token>` for `Authorization` or `session=<id>` for `Cookie`. It is read when the test starts and never written anywhere. If any variable is empty, the run stops before the first request.
+
+How each check is judged:
+
+1. The request is sent as each allowed identity. All of them must get a 2xx answer; otherwise the check is `INCONCLUSIVE` with a note, because a denial for everyone else proves nothing.
+2. It is then sent as every other identity and without credentials (`anonymous`, which you can also list in `allowed`).
+3. 401, 403, 404, other 4xx and redirects (never followed) count as denied. A 2xx is a finding: `CONFIRMED` when the body is identical to what an allowed identity got, `STRONGLY_SUPPORTED` when it differs. 429, 5xx and errors make the check `INCONCLUSIVE`.
+4. Answers for identities marked `revoked` decide B-004 instead.
+
+| Control | Decided by |
+|---|---|
+| C-001 object-level authorization (BOLA) | `kind: object` checks |
+| C-002 function-level authorization | `kind: function` checks |
+| B-004 session revocation | identities with `revoked: true`, on every check |
+
+Checks only use GET or HEAD, so they change no data and need no cleanup. Each check costs one request per identity plus one anonymous request; validation rejects a manifest whose checks need more than `max_requests_total`. Validation also rejects unknown or revoked identities in `allowed`, paths with `..`, targets outside the manifest and reserved headers such as `Host`.
+
+Evidence stores, per identity, the HTTP status, body size, content type and a body hash. Request headers, response bodies and credentials are never recorded. A complete re-run in which access is denied marks the finding `REMEDIATED`.
+
+B-003 (login, reset and MFA flows) and G-002 (API contract against runtime) are not covered by these checks and stay `UNSUPPORTED`. `staging-active` refuses a manifest with `environment: production`, and validation rejects `zap.active_scan: true` there.
