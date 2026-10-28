@@ -7,7 +7,7 @@ Two profiles send traffic, from v0.1.5:
 | `production-observe` | one GET per origin, review of response headers and cookie flags | H-003 | any environment |
 | `staging-active` | authorization checks with test identities, then a ZAP spider and passive scan; the ZAP active scan only when the manifest allows it | C-001, C-002, B-004, M-001, D-005 | `staging` or `local` only |
 
-`local-runtime` is on the roadmap and reports `UNSUPPORTED`.
+`local-runtime` checks app storage on an emulator or simulator and sends no traffic; see [[Mobile Runtime]].
 
 ## 1. Write the scope manifest
 

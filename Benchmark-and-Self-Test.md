@@ -30,5 +30,8 @@ Runs a hostile fixture repository through scan, reports, MCP and hooks and check
 | `mcp-untrusted-notice` | every MCP result marks repository-derived fields as data |
 | `hooks-require-human` | approving scope, sending traffic, changing dispositions and editing scope or ledger always need the human |
 | `hypothesis-stays-hypothesis` | an agent-proposed finding is never confirmed by its own text |
+| `tool-output-is-data` | scanner output (SARIF) that claims to be confirmed or asks for a disposition is imported as a hypothesis only |
+
+CI runs the self-test on Linux, macOS and Windows for every change, and the release workflow runs it before building; any failed case blocks the release. Each line reports the number of probes it made.
 
 Passing shows that these specific attempts failed on this build. It does not prove that no other input can steer an agent that uses PenSec.

@@ -1,6 +1,6 @@
 # Control catalog
 
-Catalog version `2026.10-m2`. Generated from `pensec capabilities --json`.
+Catalog version `2026.10-m4`. Generated from `pensec capabilities --json`.
 
 ## Domains
 
@@ -79,8 +79,12 @@ Control titles are narrow on purpose: `PASS` means exactly what the title says a
 | `K-001` | K | static | Android manifest: not debuggable, no backup, no cleartext traffic | `android` | CWE-489, CWE-530, CWE-319 |
 | `K-002` | K | static | Android exported components protected by permission | `android` | CWE-926 |
 | `K-003` | K | runtime | Android runtime storage and transport verified on emulator | `android` |  |
+| `K-004` | K | static | Android app does not keep credentials in plain SharedPreferences or world-accessible storage | `android` | CWE-312, CWE-276 |
+| `K-005` | K | external | Built APK manifest: not debuggable, no backup or cleartext, no unprotected exported components | `apk` | CWE-489, CWE-926 |
 | `L-001` | L | static | iOS App Transport Security does not allow arbitrary loads | `ios` | CWE-319 |
 | `L-002` | L | runtime | iOS keychain and storage verified on simulator | `ios` |  |
+| `L-003` | L | static | iOS entitlements do not allow debugging outside debug builds | `ios` | CWE-489 |
+| `L-004` | L | static | iOS credentials kept in the Keychain with a restrictive accessibility class, not in UserDefaults | `ios` | CWE-922, CWE-312 |
 | `M-001` | M | runtime | Passive DAST (ZAP baseline) against approved target | `web` |  |
 | `N-001` | N | static | Third-party GitHub Actions pinned to a full commit SHA | `github_workflows` | CWE-829 |
 | `N-002` | N | static | No untrusted event data interpolated into run: scripts | `github_workflows` | CWE-78 |
@@ -94,5 +98,6 @@ Control titles are narrow on purpose: `PASS` means exactly what the title says a
 | `Q-001` | Q | manual | Rate limiting applied to authentication and expensive routes | `web` | API4:2023, CWE-770 |
 | `Q-002` | Q | runtime | Concurrency and duplicate-action tests on stateful flows | `payments` | CWE-362 |
 | `R-001` | R | static | All evidence artifacts of this assessment verify against recorded SHA-256 | `any` |  |
+| `R-002` | R | external | Imported third-party analyzer results (SARIF) report no findings | `sarif` |  |
 
 References use CWE identifiers and OWASP API Security Top 10 2023 categories. Requirement-level ASVS and MASVS identifiers will be added from the official versioned catalogs rather than invented.
