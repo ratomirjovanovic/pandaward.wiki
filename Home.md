@@ -1,15 +1,17 @@
-# PenSec documentation
+# Pandaward documentation
 
-PenSec is a local, evidence-based application security assessment engine. It runs as a Go CLI and as a Claude Code plugin. It is passive by default, keeps a ledger of what it checked and how, and reports undecided controls as plainly as failed ones.
+Pandaward is a local, evidence-based application security assessment engine. It runs as a Go CLI and as a Claude Code plugin. It is passive by default, keeps a ledger of what it checked and how, and reports undecided controls as plainly as failed ones.
+
+> **Formerly PenSec.** The project was renamed to Pandaward in 0.2.0. Existing projects, approvals and finding IDs carry over; see [Moving from PenSec](https://github.com/ratomirjovanovic/pandaward#moving-from-pensec).
 
 ## Start here
 
 - [[Installation]]: Claude Code plugin, prebuilt binaries, go install
 - [[Quick Start]]: first scan in five minutes
 - [[Troubleshooting]]: install and usage problems
-- [[Safety Model]]: what PenSec will and will not do on your machine and network
+- [[Safety Model]]: what Pandaward will and will not do on your machine and network
 
-## Using PenSec
+## Using Pandaward
 
 - [[CLI Reference]]
 - [[Claude Code Plugin]]: skills, agents, hooks, MCP tools
@@ -31,9 +33,9 @@ PenSec is a local, evidence-based application security assessment engine. It run
 - [[Writing a Check]]
 - [[Benchmark and Self-Test]]
 - [[Verifying Releases]]
-- [[Comparison]]: how PenSec relates to other scanners
+- [[Comparison]]: how Pandaward relates to other scanners
 - [[FAQ]]
 
-Current version: **0.1.6** ([releases](https://github.com/ratomirjovanovic/pensec/releases)).
+Current version: **0.1.6** ([releases](https://github.com/ratomirjovanovic/pandaward/releases)).
 
-PenSec is alpha software. It is not a certification, attestation or independently signed penetration test.
+Pandaward is alpha software. It is not a certification, attestation or independently signed penetration test.

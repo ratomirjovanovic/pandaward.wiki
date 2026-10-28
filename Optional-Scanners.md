@@ -1,11 +1,11 @@
 # Optional scanners
 
-PenSec uses these only if you installed them. It never downloads or installs tools.
+Pandaward uses these only if you installed them. It never downloads or installs tools.
 
 | Adapter | Control | Network | Notes |
 |---|---|---|---|
-| gitleaks | E-005 | no | runs `detect --no-git --redact`; values are redacted by gitleaks and again by PenSec |
-| semgrep | D-006 | only for registry packs | runs PenSec's bundled offline rules (SSRF, path traversal, template injection; see [`rules/`](https://github.com/ratomirjovanovic/pensec/tree/main/rules)) plus `.pensec/semgrep/` and `scan.semgrep_config`; `--config auto` is refused because it sends project metadata; metrics are off |
+| gitleaks | E-005 | no | runs `detect --no-git --redact`; values are redacted by gitleaks and again by Pandaward |
+| semgrep | D-006 | only for registry packs | runs Pandaward's bundled offline rules (SSRF, path traversal, template injection; see [`rules/`](https://github.com/ratomirjovanovic/pandaward/tree/main/rules)) plus `.pandaward/semgrep/` and `scan.semgrep_config`; `--config auto` is refused because it sends project metadata; metrics are off |
 | osv-scanner | I-003 | yes | queries the OSV database; needs `scan.allow_tool_network: true` |
 | trivy | J-005 | yes | `trivy config` for IaC; needs `scan.allow_tool_network: true` |
 | apktool | K-005 | no | decodes `.apk` files found in the project with `apktool d --no-src` (resources and manifest only, the app's code is never run) and runs the Android manifest checks on the result; needs Java |
@@ -17,5 +17,5 @@ All five adapters are `implemented_unvalidated`. apktool is not exercised in CI 
 Check what is installed:
 
 ```sh
-pensec doctor
+pandaward doctor
 ```

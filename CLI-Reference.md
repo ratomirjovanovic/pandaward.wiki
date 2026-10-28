@@ -1,17 +1,17 @@
 # CLI reference
 
-Global flag on every command: `--root <dir>` (default: current directory or the nearest parent with `.pensec/`).
+Global flag on every command: `--root <dir>` (default: current directory or the nearest parent with `.pandaward/`).
 
 Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` threshold reached.
 
-`pensec help` prints the same overview.
+`pandaward help` prints the same overview.
 
 ## Assessment (local, no target network traffic)
 
 | Command | Flags | Description |
 |---|---|---|
 | `assess` | `--fail-on <sev>`, `--format <list>`, `--json`, `--ascii`, `--no-banner` | The whole local assessment: init if needed, scan with progress, reports and a summary with next steps |
-| `init` | `--force` | Create `.pensec/`, config and ledger; print inventory summary |
+| `init` | `--force` | Create `.pandaward/`, config and ledger; print inventory summary |
 | `plan` | `--json` | Controls with planned status and reason, candidate edges, inventory gaps |
 | `scan` | `--json`, `--quiet`, `--fail-on <sev>` | Passive scan |
 | `retest` | as `scan`, plus `--changed` | Files changed since the last assessment, re-scan, delta. `--changed` re-runs only the adapters whose controls the changes affect and carries the rest over. See [[Retest and Delta]] |
@@ -54,7 +54,7 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `doctor` | `--json` | Optional scanners, versions, network needs |
 | `capabilities` | `--json` | Control catalog and adapter maturity |
 | `benchmark` | `--json`, `--strict` | TP, FP, FN and TN per built-in rule on the bundled corpus; `--strict` exits 1 on any miss or false positive. See [[Benchmark and Self-Test]] |
-| `selftest` | `--json` | Hostile-repository suite: checks that repository text cannot steer PenSec |
+| `selftest` | `--json` | Hostile-repository suite: checks that repository text cannot steer Pandaward |
 | `mcp` | | Serve MCP over stdio |
 | `hook <name>` | | Claude Code hooks: `session-start`, `pre-tool`, `post-edit`, `pre-compact`, `stop` |
 | `version` | | Version and catalog version |

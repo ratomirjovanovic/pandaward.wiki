@@ -5,19 +5,19 @@ A bundle is a zip you can hand to a reviewer, an auditor or a teammate. It conta
 ## Create
 
 ```sh
-pensec export --bundle review-2026-11.zip                    # latest assessment
-pensec export --bundle review.zip --assessment asmt_0007     # a specific one
+pandaward export --bundle review-2026-11.zip                    # latest assessment
+pandaward export --bundle review.zip --assessment asmt_0007     # a specific one
 ```
 
-PenSec refuses to overwrite an existing file. It prints the manifest SHA-256 at the end. Send that value to the recipient through a different channel than the zip (chat, ticket, phone).
+Pandaward refuses to overwrite an existing file. It prints the manifest SHA-256 at the end. Send that value to the recipient through a different channel than the zip (chat, ticket, phone).
 
 ## Verify
 
 ```sh
-pensec verify-bundle review-2026-11.zip
+pandaward verify-bundle review-2026-11.zip
 ```
 
-The recipient's PenSec recomputes every hash, checks it against the manifest and prints the manifest SHA-256. If it matches the value the sender gave, the bundle is exactly what was exported.
+The recipient's Pandaward recomputes every hash, checks it against the manifest and prints the manifest SHA-256. If it matches the value the sender gave, the bundle is exactly what was exported.
 
 ## What is and is not inside
 
@@ -29,4 +29,4 @@ The recipient's PenSec recomputes every hash, checks it against the manifest and
 
 Evidence is redacted when it is recorded, so secret values are already masked. A bundle still describes weaknesses of your project: share it deliberately.
 
-The manifest format is frozen as schema v1; see [Schemas and compatibility](https://github.com/ratomirjovanovic/pensec/blob/main/docs/SCHEMAS.md).
+The manifest format is frozen as schema v1; see [Schemas and compatibility](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/SCHEMAS.md).

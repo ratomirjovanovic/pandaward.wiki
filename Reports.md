@@ -1,8 +1,8 @@
 # Reports
 
 ```sh
-pensec report                                  # formats from config
-pensec report --format html,sarif --out dist   # specific formats and directory
+pandaward report                                  # formats from config
+pandaward report --format html,sarif --out dist   # specific formats and directory
 ```
 
 | Format | Audience | Contents |
@@ -15,4 +15,4 @@ pensec report --format html,sarif --out dist   # specific formats and directory
 
 Every report contains: assessment ID, code revision (and whether the tree was dirty), profile, catalog and generator versions, an executive summary, confirmed findings, suspected signals, coverage by domain, cross-domain edges, the full control ledger, tool runs, closed findings with reviewer notes, and the evidence index with SHA-256 hashes.
 
-Reports are written to `.pensec/reports/` with mode 0600 and are gitignored. They describe weaknesses of your project, so share them deliberately.
+Reports are written to `.pandaward/reports/` with mode 0600 and are gitignored. They describe weaknesses of your project, so share them deliberately.

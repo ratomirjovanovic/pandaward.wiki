@@ -1,6 +1,6 @@
 # Control catalog
 
-Catalog version `2026.10-m4`. Generated from `pensec capabilities --json`.
+Catalog version `2026.10-m4`. Generated from `pandaward capabilities --json`.
 
 ## Domains
 

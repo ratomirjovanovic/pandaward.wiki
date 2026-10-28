@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart TB
-    CLI[cmd/pensec] --> ENG
+    CLI[cmd/pandaward] --> ENG
     MCP[internal/mcp<br/>stdio JSON-RPC] --> ENG
     HOOKS[internal/hooks] --> ENG
     ENG[internal/engine<br/>plan, scan, observe, triage] --> INV[internal/inventory]

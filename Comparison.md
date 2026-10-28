@@ -1,12 +1,12 @@
 # Comparison
 
-PenSec does not replace the scanners below. Four of them are optional adapters: when they are installed, PenSec runs them, redacts their output and records the result in its ledger. This page says what each tool is for, how PenSec relates to it, and what PenSec does not do. Claims about other tools are limited to what their own documentation describes; follow the links to check them.
+Pandaward does not replace the scanners below. Four of them are optional adapters: when they are installed, Pandaward runs them, redacts their output and records the result in its ledger. This page says what each tool is for, how Pandaward relates to it, and what Pandaward does not do. Claims about other tools are limited to what their own documentation describes; follow the links to check them.
 
-## What PenSec adds
+## What Pandaward adds
 
-These points describe documented PenSec behavior. Each one links to the page that explains it.
+These points describe documented Pandaward behavior. Each one links to the page that explains it.
 
-| | PenSec | Where to check |
+| | Pandaward | Where to check |
 |---|---|---|
 | Undecided controls | Reported as `BLOCKED`, `UNSUPPORTED`, `INCONCLUSIVE`, `ERROR` or `STALE`, never counted as secure | [[Coverage and Statuses]] |
 | Coverage | Decisive coverage = (`PASS` + `FAIL`) / applicable controls; zero after files change until you re-scan | [[Coverage and Statuses]] |
@@ -19,22 +19,22 @@ These points describe documented PenSec behavior. Each one links to the page tha
 
 ## Tool by tool
 
-| Tool | What it is for (per its docs) | How PenSec relates |
+| Tool | What it is for (per its docs) | How Pandaward relates |
 |---|---|---|
-| [Gitleaks](https://github.com/gitleaks/gitleaks) | Finding secrets in git history, directories and files | Optional adapter for control E-005. PenSec runs `detect --no-git --redact`, so it scans the working tree, not history. Its own 16 built-in secret formats run without gitleaks. |
-| [Semgrep](https://semgrep.dev/docs/) | Rule-based static analysis for many languages | Optional adapter for control D-006. Runs PenSec's bundled offline rules plus your own; `--config auto` is refused because it sends project metadata. |
-| [OSV-Scanner](https://google.github.io/osv-scanner/) | Known vulnerabilities in dependencies, matched against the OSV database | Optional adapter for control I-003. Needs network, so it runs only with `scan.allow_tool_network: true`. PenSec's built-in supply chain checks (missing lockfiles, install scripts, unpinned requirements) do not look up advisories. |
+| [Gitleaks](https://github.com/gitleaks/gitleaks) | Finding secrets in git history, directories and files | Optional adapter for control E-005. Pandaward runs `detect --no-git --redact`, so it scans the working tree, not history. Its own 16 built-in secret formats run without gitleaks. |
+| [Semgrep](https://semgrep.dev/docs/) | Rule-based static analysis for many languages | Optional adapter for control D-006. Runs Pandaward's bundled offline rules plus your own; `--config auto` is refused because it sends project metadata. |
+| [OSV-Scanner](https://google.github.io/osv-scanner/) | Known vulnerabilities in dependencies, matched against the OSV database | Optional adapter for control I-003. Needs network, so it runs only with `scan.allow_tool_network: true`. Pandaward's built-in supply chain checks (missing lockfiles, install scripts, unpinned requirements) do not look up advisories. |
 | [Trivy](https://trivy.dev/latest/docs/) | Vulnerabilities, misconfigurations, secrets and licenses in images, filesystems, repositories and Kubernetes | Optional adapter for control J-005, using `trivy config` for IaC only. Needs `scan.allow_tool_network: true`. |
-| [CodeQL](https://codeql.github.com/docs/) | Semantic code analysis with data flow queries | Not run by PenSec. SARIF files you produce with CodeQL or another analyzer can be imported (`.pensec/sarif/` or `scan.sarif_files`, see [[Configuration]]); their results are hypotheses under R-002. PenSec's built-in code rules match single lines and do not follow data flow; on the OWASP Benchmark for Java they score 0.00 (see [BENCHMARKS.md](https://github.com/ratomirjovanovic/pensec/blob/main/docs/BENCHMARKS.md)). |
-| [ZAP](https://www.zaproxy.org/docs/) | Dynamic testing of running web applications, passive and active scans | Optional runtime adapter for M-001 and D-005 (`pensec test --profile staging-active`, from v0.1.5). PenSec runs your installed ZAP with a spider, the passive scan and, if the scope manifest allows it, the active scan, and sends every ZAP request through its scope guard. It does not use ZAP's authentication, AJAX spider or API scans; authorization is tested separately with PenSec's own identity checks. See [[Network Testing]]. |
+| [CodeQL](https://codeql.github.com/docs/) | Semantic code analysis with data flow queries | Not run by Pandaward. SARIF files you produce with CodeQL or another analyzer can be imported (`.pandaward/sarif/` or `scan.sarif_files`, see [[Configuration]]); their results are hypotheses under R-002. Pandaward's built-in code rules match single lines and do not follow data flow; on the OWASP Benchmark for Java they score 0.00 (see [BENCHMARKS.md](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md)). |
+| [ZAP](https://www.zaproxy.org/docs/) | Dynamic testing of running web applications, passive and active scans | Optional runtime adapter for M-001 and D-005 (`pandaward test --profile staging-active`, from v0.1.5). Pandaward runs your installed ZAP with a spider, the passive scan and, if the scope manifest allows it, the active scan, and sends every ZAP request through its scope guard. It does not use ZAP's authentication, AJAX spider or API scans; authorization is tested separately with Pandaward's own identity checks. See [[Network Testing]]. |
 
 ## When to use something else
 
-- **You need data flow analysis.** Use CodeQL, Semgrep or another analyzer that follows data flow, and import its SARIF into PenSec to keep the results in the ledger. PenSec's line heuristics are a first pass, not a substitute.
-- **You need authenticated or deep dynamic testing.** PenSec's ZAP run is unauthenticated and limited by the scope budget. Use ZAP or a similar tool directly, under your own authorization, for logged-in areas and longer scans.
+- **You need data flow analysis.** Use CodeQL, Semgrep or another analyzer that follows data flow, and import its SARIF into Pandaward to keep the results in the ledger. Pandaward's line heuristics are a first pass, not a substitute.
+- **You need authenticated or deep dynamic testing.** Pandaward's ZAP run is unauthenticated and limited by the scope budget. Use ZAP or a similar tool directly, under your own authorization, for logged-in areas and longer scans.
 - **You need secret scanning of git history.** Run gitleaks directly on the repository history.
-- **You need a certification or a signed penetration test.** A PenSec report is an automated technical assessment, not either of these.
+- **You need a certification or a signed penetration test.** A Pandaward report is an automated technical assessment, not either of these.
 
 ## Maturity
 
-PenSec is alpha software. All adapters are `implemented_unvalidated`; the optional tool adapters are checked in CI against specific versions of each tool (listed in the [README](https://github.com/ratomirjovanovic/pensec#what-it-checks)). `pensec capabilities` prints each adapter's maturity, and [[Benchmark and Self-Test]] explains how the built-in rules are measured.
+Pandaward is alpha software. All adapters are `implemented_unvalidated`; the optional tool adapters are checked in CI against specific versions of each tool (listed in the [README](https://github.com/ratomirjovanovic/pandaward#what-it-checks)). `pandaward capabilities` prints each adapter's maturity, and [[Benchmark and Self-Test]] explains how the built-in rules are measured.

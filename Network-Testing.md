@@ -12,10 +12,10 @@ Two profiles send traffic, from v0.1.5:
 ## 1. Write the scope manifest
 
 ```sh
-pensec scope init
+pandaward scope init
 ```
 
-Edit `.pensec/scope.yaml` yourself:
+Edit `.pandaward/scope.yaml` yourself:
 
 ```yaml
 schema_version: 1
@@ -48,18 +48,18 @@ Validation rejects wildcards, credentials in URLs, query strings, trailing-dot h
 ## 2. Approve it yourself
 
 ```sh
-pensec scope validate
-pensec scope approve --by "Jane Doe" --hours 8
+pandaward scope validate
+pandaward scope approve --by "Jane Doe" --hours 8
 ```
 
-Approval works only from an interactive terminal and asks you to type a code derived from the manifest's SHA-256. Any edit to the manifest invalidates it. `pensec scope revoke` cancels approvals.
+Approval works only from an interactive terminal and asks you to type a code derived from the manifest's SHA-256. Any edit to the manifest invalidates it. `pandaward scope revoke` cancels approvals.
 
-Approvals are also bound to a per-user key outside the project (`pensec/approval.key` in your user configuration directory). A scope file or ledger that arrives with a repository, a bundle or a copied `.pensec/` directory therefore never counts as approved; approve again on the machine that runs the test.
+Approvals are also bound to a per-user key outside the project (`pandaward/approval.key` in your user configuration directory). A scope file or ledger that arrives with a repository, a bundle or a copied `.pandaward/` directory therefore never counts as approved; approve again on the machine that runs the test.
 
 ## 3. Run
 
 ```sh
-pensec test --profile production-observe
+pandaward test --profile production-observe
 ```
 
 - At most `max_requests_total` GET requests, at `requests_per_second`.
@@ -73,17 +73,17 @@ Results update control `H-003` and its findings in the latest assessment.
 ## 4. ZAP baseline (staging-active)
 
 ```sh
-pensec doctor                         # shows whether ZAP was found
-pensec test --profile staging-active
+pandaward doctor                         # shows whether ZAP was found
+pandaward test --profile staging-active
 ```
 
-Install [ZAP](https://www.zaproxy.org/download/) yourself; it needs Java 17 or later. PenSec looks for `zap.sh`, `zap.bat` or `zaproxy` on `PATH`, then in the default install location, and `runtime.zap_path` in `.pensec/config.yaml` overrides both (see [[Configuration]]). PenSec never installs or downloads ZAP.
+Install [ZAP](https://www.zaproxy.org/download/) yourself; it needs Java 17 or later. Pandaward looks for `zap.sh`, `zap.bat` or `zaproxy` on `PATH`, then in the default install location, and `runtime.zap_path` in `.pandaward/config.yaml` overrides both (see [[Configuration]]). Pandaward never installs or downloads ZAP.
 
 What happens:
 
-- PenSec writes a ZAP automation plan with one context: the manifest targets as include paths and `excluded_paths` as exclude paths. The jobs are the spider, the passive scan, the active scan if `zap.active_scan: true`, and a JSON report.
-- ZAP runs headless with `-silent` (no update checks or other unsolicited requests) and a disposable home directory under `.pensec/private/runs/`.
-- All ZAP connections are chained to a PenSec proxy on `127.0.0.1` with a random port. The proxy terminates TLS with a throwaway certificate and sends every request through the same scope guard as `production-observe`: origin, excluded paths, `allowed_methods`, `max_requests_total`, `requests_per_second` and the address checks. PenSec checks the real target's certificate.
+- Pandaward writes a ZAP automation plan with one context: the manifest targets as include paths and `excluded_paths` as exclude paths. The jobs are the spider, the passive scan, the active scan if `zap.active_scan: true`, and a JSON report.
+- ZAP runs headless with `-silent` (no update checks or other unsolicited requests) and a disposable home directory under `.pandaward/private/runs/`.
+- All ZAP connections are chained to a Pandaward proxy on `127.0.0.1` with a random port. The proxy terminates TLS with a throwaway certificate and sends every request through the same scope guard as `production-observe`: origin, excluded paths, `allowed_methods`, `max_requests_total`, `requests_per_second` and the address checks. Pandaward checks the real target's certificate.
 - Links to other sites are refused by the guard and counted, never sent. They are not findings.
 - The guard stops after three consecutive 429 or 5xx answers.
 
@@ -112,19 +112,19 @@ identities:
   - name: alice
     tenant: acme
     header: Authorization
-    value_env: PENSEC_ID_ALICE
+    value_env: PANDAWARD_ID_ALICE
   - name: bob
     tenant: beta
     header: Authorization
-    value_env: PENSEC_ID_BOB
+    value_env: PANDAWARD_ID_BOB
   - name: carol                 # an admin of acme
     tenant: acme
     header: Authorization
-    value_env: PENSEC_ID_CAROL
+    value_env: PANDAWARD_ID_CAROL
   - name: alice-logged-out      # a token taken before logout
     tenant: acme
     header: Authorization
-    value_env: PENSEC_ID_OLD
+    value_env: PANDAWARD_ID_OLD
     revoked: true
 authorization_checks:
   - name: acme invoice
@@ -142,11 +142,11 @@ authorization_checks:
 Set the credentials in your own terminal, then run the test:
 
 ```sh
-export PENSEC_ID_ALICE="Bearer eyJ..."      # PowerShell: $env:PENSEC_ID_ALICE = "Bearer eyJ..."
-export PENSEC_ID_BOB="Bearer eyJ..."
-export PENSEC_ID_CAROL="Bearer eyJ..."
-export PENSEC_ID_OLD="Bearer eyJ..."
-pensec test --profile staging-active
+export PANDAWARD_ID_ALICE="Bearer eyJ..."      # PowerShell: $env:PANDAWARD_ID_ALICE = "Bearer eyJ..."
+export PANDAWARD_ID_BOB="Bearer eyJ..."
+export PANDAWARD_ID_CAROL="Bearer eyJ..."
+export PANDAWARD_ID_OLD="Bearer eyJ..."
+pandaward test --profile staging-active
 ```
 
 The variable holds the full header value, for example `Bearer <token>` for `Authorization` or `session=<id>` for `Cookie`. It is read when the test starts and never written anywhere. If any variable is empty, the run stops before the first request.

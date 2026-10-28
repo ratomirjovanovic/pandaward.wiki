@@ -3,23 +3,23 @@
 ## After a fix
 
 ```sh
-pensec retest --changed
+pandaward retest --changed
 ```
 
-PenSec lists the files changed since the last assessment and works out which controls they can affect. Only the adapters behind those controls run again. The others are reported as `CARRIED` and keep their previous decisions, so a one-line fix does not cost a full scan.
+Pandaward lists the files changed since the last assessment and works out which controls they can affect. Only the adapters behind those controls run again. The others are reported as `CARRIED` and keep their previous decisions, so a one-line fix does not cost a full scan.
 
 Changed files come from two sources:
 
 - edits made through Claude Code, recorded by the PostToolUse hook
 - content hashes, so edits made in another editor or by `git pull` are found too
 
-`retest` always compares hashes. Only the short summary that the plugin shows at session start limits the time it spends hashing; when it stops early it says so and points to `pensec status`.
+`retest` always compares hashes. Only the short summary that the plugin shows at session start limits the time it spends hashing; when it stops early it says so and points to `pandaward status`.
 
-Run `pensec retest` without `--changed` for a full re-scan.
+Run `pandaward retest` without `--changed` for a full re-scan.
 
 ## In Claude Code
 
-You do not need to run it. When Claude finishes a turn that edited files, the Stop hook runs the same changed-only retest, bounded at 40 seconds, and hands new or reopened findings back to Claude, which explains them and offers a fix. A clean retest stays silent. Claude also retests after each step it applies from the fix plan. `/pensec:retest` is still there for a retest on request. See [[Claude Code Plugin]] for the limits and `hooks.auto_retest` in [[Configuration]] to turn it off.
+You do not need to run it. When Claude finishes a turn that edited files, the Stop hook runs the same changed-only retest, bounded at 40 seconds, and hands new or reopened findings back to Claude, which explains them and offers a fix. A clean retest stays silent. Claude also retests after each step it applies from the fix plan. `/pandaward:retest` is still there for a retest on request. See [[Claude Code Plugin]] for the limits and `hooks.auto_retest` in [[Configuration]] to turn it off.
 
 ## What counts as fixed
 
@@ -28,9 +28,9 @@ A finding becomes `REMEDIATED` only when the adapter that found it ran again suc
 ## Delta between assessments
 
 ```sh
-pensec diff                 # previous assessment -> latest
-pensec diff asmt_0003 asmt_0007
-pensec diff --json
+pandaward diff                 # previous assessment -> latest
+pandaward diff asmt_0003 asmt_0007
+pandaward diff --json
 ```
 
 | Category | Meaning |

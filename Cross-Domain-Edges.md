@@ -1,6 +1,6 @@
 # Cross-domain edges
 
-Edge IDs combine two domain letters in alphabetical order and a sequence number (`AB1`, `CG1`). A pair can have several edges. PenSec creates an edge only when the inventory has concrete assets for every condition, and lists those assets as provenance. It never creates the full cross product of domains.
+Edge IDs combine two domain letters in alphabetical order and a sequence number (`AB1`, `CG1`). A pair can have several edges. Pandaward creates an edge only when the inventory has concrete assets for every condition, and lists those assets as provenance. It never creates the full cross product of domains.
 
 An edge's status comes from its linked controls:
 
@@ -34,6 +34,6 @@ An edge's status comes from its linked controls:
 Example: in a project with `GET /api/invoices/:id`, edge `CG1` is created with that route as provenance. Its control `C-001` (object-level authorization) needs a runtime test, so `CG1` stays `BLOCKED` until it is decided. The report shows this even if every static check in domains C and G passed.
 
 ```sh
-pensec graph
-pensec graph --format mermaid
+pandaward graph
+pandaward graph --format mermaid
 ```

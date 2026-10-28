@@ -29,10 +29,10 @@ stateDiagram-v2
 ## Triage
 
 ```sh
-pensec findings show PSEC-0007
-pensec findings false-positive PSEC-0007 --by "Jane" --note "value is a compile-time constant"
-pensec findings accept-risk PSEC-0003 --by "Jane" --note "internal admin tool" --expires 2027-03-01
-pensec findings confirm PSEC-0012 --by "Jane" --note "reproduced with two test tenants"
+pandaward findings show PW-0007
+pandaward findings false-positive PW-0007 --by "Jane" --note "value is a compile-time constant"
+pandaward findings accept-risk PW-0003 --by "Jane" --note "internal admin tool" --expires 2027-03-01
+pandaward findings confirm PW-0012 --by "Jane" --note "reproduced with two test tenants"
 ```
 
-Every change records the reviewer and note and appends an audit event (`pensec events`).
+Every change records the reviewer and note and appends an audit event (`pandaward events`).
