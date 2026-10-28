@@ -36,6 +36,6 @@ Pandaward is a local, evidence-based application security assessment engine. It 
 - [[Comparison]]: how Pandaward relates to other scanners
 - [[FAQ]]
 
-Current version: **0.1.6** ([releases](https://github.com/ratomirjovanovic/pandaward/releases)).
+Current version: **0.2.0** ([releases](https://github.com/ratomirjovanovic/pandaward/releases)).
 
 Pandaward is alpha software. It is not a certification, attestation or independently signed penetration test.
