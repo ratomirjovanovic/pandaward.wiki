@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - id: pensec
-        uses: ratomirjovanovic/pensec@<sha> # v0.1.4
+        uses: ratomirjovanovic/pensec@<sha> # v0.1.5
         with:
           fail-on: high        # empty to never fail on findings
           new-only: "true"     # gate only on findings the pull request introduces
@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
       - name: Install PenSec
         run: |
-          v=v0.1.4
+          v=v0.1.5
           curl -fsSLO https://github.com/ratomirjovanovic/pensec/releases/download/$v/pensec-linux-amd64
           curl -fsSLO https://github.com/ratomirjovanovic/pensec/releases/download/$v/SHA256SUMS
           sha256sum --ignore-missing -c SHA256SUMS
@@ -76,7 +76,7 @@ jobs:
           sarif_file: pensec-report
 ```
 
-Pin the version and check the checksum, as above, so a CI run never picks up an unreviewed binary. `go install github.com/ratomirjovanovic/pensec/cmd/pensec@v0.1.4` with `actions/setup-go` works as well.
+Pin the version and check the checksum, as above, so a CI run never picks up an unreviewed binary. `go install github.com/ratomirjovanovic/pensec/cmd/pensec@v0.1.5` with `actions/setup-go` works as well.
 
 `--fail-on` counts only open findings that are not hypotheses. Exit code 4 means the gate was reached; 1 means an error.
 
@@ -89,7 +89,7 @@ With [pre-commit](https://pre-commit.com), add this to `.pre-commit-config.yaml`
 ```yaml
 repos:
   - repo: https://github.com/ratomirjovanovic/pensec
-    rev: v0.1.4
+    rev: v0.1.5
     hooks:
       - id: pensec-system   # uses the pensec on your PATH
 ```

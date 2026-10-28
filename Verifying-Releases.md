@@ -5,7 +5,7 @@ Every release carries `SHA256SUMS`, a CycloneDX SBOM (`pensec.cdx.json`) and sig
 Quick check with the GitHub CLI:
 
 ```sh
-gh release download v0.1.4 -R ratomirjovanovic/pensec
+gh release download v0.1.5 -R ratomirjovanovic/pensec
 sha256sum -c SHA256SUMS
 gh attestation verify pensec-linux-amd64 -R ratomirjovanovic/pensec
 ```
