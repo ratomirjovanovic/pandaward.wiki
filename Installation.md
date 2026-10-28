@@ -9,7 +9,7 @@ PenSec is one self-contained binary. Pick the way that fits you:
 | PenSec in CI or before each commit | [[CI Integration]] |
 | To change PenSec itself | [Build from source](#build-from-source) |
 
-The current version is **0.1.5**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pensec/releases).
+The current version is **0.1.6**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pensec/releases).
 
 ## Claude Code plugin
 
@@ -103,7 +103,7 @@ Each release has binaries for Linux and macOS (amd64 and arm64) and Windows (amd
 ### Linux and macOS
 
 ```sh
-v=v0.1.5
+v=v0.1.6
 os=linux        # or darwin
 arch=amd64      # or arm64
 curl -fLO https://github.com/ratomirjovanovic/pensec/releases/download/$v/pensec-$os-$arch
@@ -117,7 +117,7 @@ pensec version
 ### Windows (PowerShell)
 
 ```powershell
-$v = "v0.1.5"
+$v = "v0.1.6"
 Invoke-WebRequest https://github.com/ratomirjovanovic/pensec/releases/download/$v/pensec-windows-amd64.exe -OutFile pensec.exe
 Invoke-WebRequest https://github.com/ratomirjovanovic/pensec/releases/download/$v/SHA256SUMS -OutFile SHA256SUMS
 (Get-FileHash pensec.exe).Hash.ToLower()
