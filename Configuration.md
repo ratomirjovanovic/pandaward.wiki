@@ -32,7 +32,7 @@ hooks:
   auto_retest: true             # Claude Code Stop hook retests files edited in a turn
 ```
 
-Unknown keys are rejected, so a misspelled setting fails loudly instead of being ignored. The list of excluded directories above is shortened; `pandaward init` writes the full default list. Entries with a `*` match directory names as a glob, such as `.next-*`. The `.pandaward` and `.pensec` state directories at the project root are always skipped, whatever the list says.
+Unknown keys are rejected, so a misspelled setting fails loudly instead of being ignored. The list of excluded directories above is shortened; `pandaward init` writes the full default list. Entries with a `*` match directory names as a glob, such as `.next-*`. The `.pandaward` and `.pensec` state directories at the project root are always skipped, whatever the list says. The list applies to every adapter, not only the built-in checks: results that gitleaks, semgrep or another scanner reports in an excluded directory are dropped, and the adapter line says how many (from 0.2.7).
 
 `hooks.auto_retest` only affects the Claude Code plugin. With `false`, edited files are still marked stale, but nothing is retested until you or Claude run a retest. A missing `hooks` section means `true`. Older pandaward binaries reject the `hooks` key, so update the CLI together with the plugin.
 
