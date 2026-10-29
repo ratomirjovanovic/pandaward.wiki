@@ -33,6 +33,7 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `export` | `--bundle <out.zip>`, `--assessment <ID>` | Report, redacted evidence and a SHA-256 manifest for a reviewer. See [[Evidence Bundles]] |
 | `verify-bundle <bundle.zip>` | | Recompute and check every hash in a bundle |
 | `events` | `--n <count>` | Recent audit events |
+| `progress` | `--watch`, `--json`, `--timeout <dur>`, `--heartbeat <dur>` | What the reviewer subagents of a guided review are doing; `--watch` prints a line per start, hypothesis and finish until all are done. See [Reviewer progress](Claude-Code-Plugin#reviewer-progress) |
 | `feedback false-positive <ID>` | `--note`, `--include-path`, `--include-snippet`, `--json` | Prepare a report about a wrong finding; prints a prefilled issue link, sends nothing |
 | `feedback false-negative` | `--rule <id>`, `--file`, `--line`, `--note`, `--include-path`, `--include-snippet`, `--json` | Prepare a report about a missed issue |
 | `feedback summary` | | Rules this project closed as false positives |

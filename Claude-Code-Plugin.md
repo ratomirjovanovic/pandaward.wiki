@@ -6,7 +6,7 @@ Install it with `/plugin marketplace add ratomirjovanovic/pandaward` and then `/
 
 You do not need the commands below. Ask Claude to check the project's security (or run `/pandaward:start`) and it does the rest:
 
-1. Scans the project, has read-only specialist agents review what automation could not decide, triages the results, builds the fix plan and writes the reports, with a live checklist.
+1. Scans the project, has read-only specialist agents review what automation could not decide, triages the results, builds the fix plan and writes the reports, with a live checklist. While the reviewers work you see their progress live (see [Reviewer progress](#reviewer-progress)).
 2. Asks one question at the end: fix the plan (all steps or the first N), record the triage results, install missing optional scanners, or nothing.
 3. Carries out what you chose without further prompts: one fix at a time with a retest after each, disposition changes through the confirmation prompt described under [Hooks](#hooks), and fresh reports at the end.
 4. Keeps watching for the rest of the session: after every turn that edits code, the Stop hook retests the changed files and Claude tells you about anything new or reopened.
@@ -54,13 +54,23 @@ All agents are read-only and record only hypotheses.
 |---|---|
 | SessionStart | Adds a short ledger summary (latest assessment, coverage, open findings) and the suggested next step, which Claude offers and runs instead of asking you to type it |
 | PreToolUse | Asks before approvals, network tests, disposition changes, direct ledger access and manifest edits; denies edits to `.pandaward/private/` |
-| PostToolUse | Marks edited files as stale so coverage is not overstated |
+| PostToolUse | Marks edited files as stale so coverage is not overstated; for `pandaward:*` reviewers, records the files they read, their searches and recorded hypotheses |
+| SubagentStart, SubagentStop | Record when a `pandaward:*` reviewer starts and finishes |
 | Stop | After a turn that edited files, runs a changed-only passive retest (at most 40 seconds) and hands new or reopened findings back to Claude |
 | PreCompact | Records a checkpoint event; the ledger stays authoritative |
 
 All hooks are silent when the project is not initialized, and none sends network traffic.
 
 The Stop hook is silent when nothing was edited or the retest found nothing new or reopened. If the last assessment took longer than the 40-second budget, it skips the retest and says the changed files are `STALE`; if a retest runs out of time or an adapter fails, it reports the assessment as `INCOMPLETE`. It never reports a finding as fixed unless the ledger marks it `REMEDIATED`. Turn it off with `hooks.auto_retest: false` ([[Configuration]]).
+
+## Reviewer progress
+
+Reviewers run in the background, so the guided assessment shows what they are doing instead of a silent wait:
+
+- **Subagent panel.** The plugin's `settings.json` sets a default `subagentStatusLine`, so each reviewer's row below the prompt shows its elapsed time, files read, searches, recorded hypotheses and the file or pattern it is on, for example `api · 3m12s · 24 files read, 6 searches, 2 hypotheses · reading src/webhooks/stripe.ts`. Rows of other subagents keep the default look.
+- **Chat.** Right after starting the reviewers, Claude runs `pandaward progress --watch` with the Monitor tool and passes on a line when a reviewer starts, records a hypothesis or finishes, a short summary about once a minute in between, and a warning when a reviewer has been silent for 10 minutes. The watch ends when every reviewer has finished. The Monitor tool needs Git Bash on Windows; without it, the panel still shows the progress.
+
+The hooks write to `.pandaward/private/progress.jsonl`, only for agents named `pandaward:*`. They record file names and search patterns, never file contents. `pandaward progress` shows the same view in a terminal ([[CLI Reference]]).
 
 ## MCP tools
 
