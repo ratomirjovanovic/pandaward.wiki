@@ -21,15 +21,15 @@ pandaward test --profile local-runtime
 ## Android (K-003)
 
 1. `adb devices` must list a serial that starts with `emulator-` and is in the `device` state.
-2. The emulator must report `ro.kernel.qemu=1` (or `ro.boot.qemu=1`). A real phone does neither, so Pandaward stops there.
-3. Pandaward lists `shared_prefs` with `adb shell run-as <package> ls shared_prefs` and reads each `.xml` file the same way. `run-as` works only for debuggable builds, which is why a release build is refused.
+2. The emulator must report `ro.kernel.qemu=1` (or `ro.boot.qemu=1`). A real phone does neither, so PandaWard stops there.
+3. PandaWard lists `shared_prefs` with `adb shell run-as <package> ls shared_prefs` and reads each `.xml` file the same way. `run-as` works only for debuggable builds, which is why a release build is refused.
 
 ## iOS (L-002)
 
 Runs only on macOS with Xcode.
 
 1. `xcrun simctl get_app_container booted <bundle id> data` must return a path inside `CoreSimulator/Devices/`.
-2. Pandaward converts `Library/Preferences/<bundle id>.plist` with `plutil -convert xml1` and reads the top-level keys.
+2. PandaWard converts `Library/Preferences/<bundle id>.plist` with `plutil -convert xml1` and reads the top-level keys.
 
 ## Results
 

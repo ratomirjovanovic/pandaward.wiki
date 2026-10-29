@@ -32,7 +32,7 @@ Asking in your own words works for single steps too, for example "what is still 
 | `/pandaward:report` | Render reports |
 | `/pandaward:doctor` | Tool check |
 | `/pandaward:test` | Network test flow; only you can start it |
-| `/pandaward:feedback [PW-ID\|missed]` | Prepare a report about a wrong or missed finding for the Pandaward project; you review and submit it |
+| `/pandaward:feedback [PW-ID\|missed]` | Prepare a report about a wrong or missed finding for the PandaWard project; you review and submit it |
 
 ## Agents
 

@@ -77,13 +77,13 @@ pandaward doctor                         # shows whether ZAP was found
 pandaward test --profile staging-active
 ```
 
-Install [ZAP](https://www.zaproxy.org/download/) yourself; it needs Java 17 or later. Pandaward looks for `zap.sh`, `zap.bat` or `zaproxy` on `PATH`, then in the default install location, and `runtime.zap_path` in `.pandaward/config.yaml` overrides both (see [[Configuration]]). Pandaward never installs or downloads ZAP.
+Install [ZAP](https://www.zaproxy.org/download/) yourself; it needs Java 17 or later. PandaWard looks for `zap.sh`, `zap.bat` or `zaproxy` on `PATH`, then in the default install location, and `runtime.zap_path` in `.pandaward/config.yaml` overrides both (see [[Configuration]]). PandaWard never installs or downloads ZAP.
 
 What happens:
 
-- Pandaward writes a ZAP automation plan with one context: the manifest targets as include paths and `excluded_paths` as exclude paths. The jobs are the spider, the passive scan, the active scan if `zap.active_scan: true`, and a JSON report.
+- PandaWard writes a ZAP automation plan with one context: the manifest targets as include paths and `excluded_paths` as exclude paths. The jobs are the spider, the passive scan, the active scan if `zap.active_scan: true`, and a JSON report.
 - ZAP runs headless with `-silent` (no update checks or other unsolicited requests) and a disposable home directory under `.pandaward/private/runs/`.
-- All ZAP connections are chained to a Pandaward proxy on `127.0.0.1` with a random port. The proxy terminates TLS with a throwaway certificate and sends every request through the same scope guard as `production-observe`: origin, excluded paths, `allowed_methods`, `max_requests_total`, `requests_per_second` and the address checks. Pandaward checks the real target's certificate.
+- All ZAP connections are chained to a PandaWard proxy on `127.0.0.1` with a random port. The proxy terminates TLS with a throwaway certificate and sends every request through the same scope guard as `production-observe`: origin, excluded paths, `allowed_methods`, `max_requests_total`, `requests_per_second` and the address checks. PandaWard checks the real target's certificate.
 - Links to other sites are refused by the guard and counted, never sent. They are not findings.
 - The guard stops after three consecutive 429 or 5xx answers.
 

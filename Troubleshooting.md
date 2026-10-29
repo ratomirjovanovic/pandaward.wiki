@@ -20,7 +20,7 @@ Restart Claude Code after installing or updating. `/plugin` should list the plug
 
 **`/mcp` shows `pandaward` as failed**
 - Under **Plugin MCPs**: run `/plugin marketplace update pandaward`, reinstall and restart. On macOS and Linux the launcher refuses to run a binary whose checksum does not match `bin/SHA256SUMS`; reinstalling replaces a damaged download.
-- Under **Project MCPs** with the path `.../pandaward/.mcp.json`: you opened a checkout of the Pandaward repository from before 0.1.2, or Claude Code still shows a configuration loaded before you pulled. Pull the latest `main` and restart Claude Code.
+- Under **Project MCPs** with the path `.../pandaward/.mcp.json`: you opened a checkout of the PandaWard repository from before 0.1.2, or Claude Code still shows a configuration loaded before you pulled. Pull the latest `main` and restart Claude Code.
 
 **Wrong plugin for the platform**
 `pandaward@pandaward` contains Linux and macOS binaries and a shell launcher; on Windows install `pandaward-windows@pandaward` instead. Uninstall the wrong one with `/plugin uninstall`.
@@ -67,4 +67,4 @@ Approvals are bound to a key in your user configuration directory, so a scope fi
 
 ## Still stuck?
 
-Run `pandaward doctor --json` and open an [issue](https://github.com/ratomirjovanovic/pandaward/issues) with the output and the exact error. Do not paste reports or evidence from private projects. Security problems in Pandaward itself go through [private reporting](https://github.com/ratomirjovanovic/pandaward/security/advisories/new).
+Run `pandaward doctor --json` and open an [issue](https://github.com/ratomirjovanovic/pandaward/issues) with the output and the exact error. Do not paste reports or evidence from private projects. Security problems in PandaWard itself go through [private reporting](https://github.com/ratomirjovanovic/pandaward/security/advisories/new).

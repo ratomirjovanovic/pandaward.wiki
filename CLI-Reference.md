@@ -54,7 +54,8 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `doctor` | `--json` | Optional scanners, versions, network needs |
 | `capabilities` | `--json` | Control catalog and adapter maturity |
 | `benchmark` | `--json`, `--strict` | TP, FP, FN and TN per built-in rule on the bundled corpus; `--strict` exits 1 on any miss or false positive. See [[Benchmark and Self-Test]] |
-| `selftest` | `--json` | Hostile-repository suite: checks that repository text cannot steer Pandaward |
+| `selftest` | `--json` | Hostile-repository suite: checks that repository text cannot steer PandaWard |
 | `mcp` | | Serve MCP over stdio |
 | `hook <name>` | | Claude Code hooks: `session-start`, `pre-tool`, `post-edit`, `pre-compact`, `stop` |
+| `telemetry` | `status`, `on`, `off`, `show` | Opt-in usage counters, off by default. `on` needs an interactive terminal; `show` prints exactly what would be sent. See [[FAQ]] |
 | `version` | | Version and catalog version |

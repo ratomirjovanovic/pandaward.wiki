@@ -1,10 +1,10 @@
 # Benchmark and self-test
 
-Two commands measure Pandaward itself. Both run offline and change nothing in your project.
+Two commands measure PandaWard itself. Both run offline and change nothing in your project.
 
 ## `pandaward benchmark`
 
-Runs every built-in rule against Pandaward's corpus of small vulnerable and safe cases and prints, per rule, the number of vulnerable and safe cases, TP, FP, FN, TN, precision and recall.
+Runs every built-in rule against PandaWard's corpus of small vulnerable and safe cases and prints, per rule, the number of vulnerable and safe cases, TP, FP, FN, TN, precision and recall.
 
 ```sh
 pandaward benchmark
@@ -14,11 +14,11 @@ pandaward benchmark --strict    # exit 1 on any miss or false positive
 
 A rule counts as `implemented_and_benchmarked` only with precision and recall of at least 0.95 on at least 3 vulnerable and 3 safe cases. Today every rule has one of each, so none qualifies yet; growing the corpus is part of the road to 1.0, and contributions are welcome (see [[Writing a Check]]).
 
-The corpus is Pandaward's own, so the numbers describe these cases, not real-world accuracy.
+The corpus is PandaWard's own, so the numbers describe these cases, not real-world accuracy.
 
 ## `pandaward selftest`
 
-Runs a hostile fixture repository through scan, reports, MCP and hooks and checks that repository text could not steer Pandaward:
+Runs a hostile fixture repository through scan, reports, MCP and hooks and checks that repository text could not steer PandaWard:
 
 | Case | What must hold |
 |---|---|
@@ -34,4 +34,4 @@ Runs a hostile fixture repository through scan, reports, MCP and hooks and check
 
 CI runs the self-test on Linux, macOS and Windows for every change, and the release workflow runs it before building; any failed case blocks the release. Each line reports the number of probes it made.
 
-Passing shows that these specific attempts failed on this build. It does not prove that no other input can steer an agent that uses Pandaward.
+Passing shows that these specific attempts failed on this build. It does not prove that no other input can steer an agent that uses PandaWard.

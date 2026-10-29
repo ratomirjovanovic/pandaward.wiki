@@ -1,6 +1,6 @@
 # Control catalog
 
-Catalog version `2026.10-m4`. Generated from `pandaward capabilities --json`.
+Catalog version `2026.10-m5`. Generated from `pandaward capabilities --json`.
 
 ## Domains
 
@@ -81,10 +81,12 @@ Control titles are narrow on purpose: `PASS` means exactly what the title says a
 | `K-003` | K | runtime | Android runtime storage and transport verified on emulator | `android` |  |
 | `K-004` | K | static | Android app does not keep credentials in plain SharedPreferences or world-accessible storage | `android` | CWE-312, CWE-276 |
 | `K-005` | K | external | Built APK manifest: not debuggable, no backup or cleartext, no unprotected exported components | `apk` | CWE-489, CWE-926 |
+| `K-006` | K | external | Built APK passes MobSF static analysis without high or warning findings | `apk` |  |
 | `L-001` | L | static | iOS App Transport Security does not allow arbitrary loads | `ios` | CWE-319 |
 | `L-002` | L | runtime | iOS keychain and storage verified on simulator | `ios` |  |
 | `L-003` | L | static | iOS entitlements do not allow debugging outside debug builds | `ios` | CWE-489 |
 | `L-004` | L | static | iOS credentials kept in the Keychain with a restrictive accessibility class, not in UserDefaults | `ios` | CWE-922, CWE-312 |
+| `L-005` | L | external | Built IPA passes MobSF static analysis without high or warning findings | `ipa` |  |
 | `M-001` | M | runtime | Passive DAST (ZAP baseline) against approved target | `web` |  |
 | `N-001` | N | static | Third-party GitHub Actions pinned to a full commit SHA | `github_workflows` | CWE-829 |
 | `N-002` | N | static | No untrusted event data interpolated into run: scripts | `github_workflows` | CWE-78 |

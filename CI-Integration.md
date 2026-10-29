@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - id: pandaward
-        uses: ratomirjovanovic/pandaward@<sha> # v0.2.0
+        uses: ratomirjovanovic/pandaward@<sha> # v0.2.3
         with:
           fail-on: high        # empty to never fail on findings
           new-only: "true"     # gate only on findings the pull request introduces
@@ -32,7 +32,7 @@ The action downloads the release binary for the runner (Linux and macOS on amd64
 
 | Input | Default | Meaning |
 |---|---|---|
-| `version` | the action's release | Pandaward release to download, without the leading `v` |
+| `version` | the action's release | PandaWard release to download, without the leading `v` |
 | `working-directory` | `.` | project to scan |
 | `fail-on` | `high` | fail on open, non-hypothesis findings at or above this severity; empty never fails on findings |
 | `new-only` | `false` | with a base ref, gate and summarize only findings that are not present at the base |
@@ -59,9 +59,9 @@ jobs:
       - uses: actions/checkout@<sha> # v4
         with:
           persist-credentials: false
-      - name: Install Pandaward
+      - name: Install PandaWard
         run: |
-          v=v0.2.0
+          v=v0.2.3
           curl -fsSLO https://github.com/ratomirjovanovic/pandaward/releases/download/$v/pandaward-linux-amd64
           curl -fsSLO https://github.com/ratomirjovanovic/pandaward/releases/download/$v/SHA256SUMS
           sha256sum --ignore-missing -c SHA256SUMS
@@ -76,7 +76,7 @@ jobs:
           sarif_file: pandaward-report
 ```
 
-Pin the version and check the checksum, as above, so a CI run never picks up an unreviewed binary. `go install github.com/ratomirjovanovic/pandaward/cmd/pandaward@v0.2.0` with `actions/setup-go` works as well.
+Pin the version and check the checksum, as above, so a CI run never picks up an unreviewed binary. `go install github.com/ratomirjovanovic/pandaward/cmd/pandaward@v0.2.3` with `actions/setup-go` works as well.
 
 `--fail-on` counts only open findings that are not hypotheses. Exit code 4 means the gate was reached; 1 means an error.
 
@@ -89,7 +89,7 @@ With [pre-commit](https://pre-commit.com), add this to `.pre-commit-config.yaml`
 ```yaml
 repos:
   - repo: https://github.com/ratomirjovanovic/pandaward
-    rev: v0.2.0
+    rev: v0.2.3
     hooks:
       - id: pandaward-system   # uses the pandaward on your PATH
 ```
@@ -97,6 +97,6 @@ repos:
 | Hook | Needs |
 |---|---|
 | `pandaward-system` | `pandaward` on your `PATH` (plugin, package or release binary) |
-| `pandaward` | Go 1.23 or later; pre-commit builds Pandaward from the pinned `rev` |
+| `pandaward` | Go 1.26 or later; pre-commit builds PandaWard from the pinned `rev` |
 
 Both run `pandaward scan --quiet --fail-on high` once per commit and block it when open high or critical findings exist. The scan reads the working tree, not only the staged files.

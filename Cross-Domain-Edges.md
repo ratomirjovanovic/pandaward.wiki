@@ -1,6 +1,6 @@
 # Cross-domain edges
 
-Edge IDs combine two domain letters in alphabetical order and a sequence number (`AB1`, `CG1`). A pair can have several edges. Pandaward creates an edge only when the inventory has concrete assets for every condition, and lists those assets as provenance. It never creates the full cross product of domains.
+Edge IDs combine two domain letters in alphabetical order and a sequence number (`AB1`, `CG1`). A pair can have several edges. PandaWard creates an edge only when the inventory has concrete assets for every condition, and lists those assets as provenance. It never creates the full cross product of domains.
 
 An edge's status comes from its linked controls:
 

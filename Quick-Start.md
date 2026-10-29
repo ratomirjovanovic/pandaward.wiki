@@ -1,11 +1,11 @@
 # Quick start
 
-Install Pandaward first ([[Installation]]). Then run these in the root of a project you own or are authorized to assess.
+Install PandaWard first ([[Installation]]). Then run these in the root of a project you own or are authorized to assess.
 
 ```sh
 pandaward init       # creates .pandaward/ and prints what the inventory found
 pandaward plan       # which controls apply, which are automated, which need a human
-pandaward routes     # entrypoints Pandaward discovered, with file and line
+pandaward routes     # entrypoints PandaWard discovered, with file and line
 pandaward scan       # passive scan
 pandaward findings   # open findings, confirmed first
 pandaward fix-plan   # ordered remediation
@@ -42,7 +42,7 @@ pandaward diff               # what changed between the last two assessments
 
 `retest` lists changed files, re-runs the scan and reports remediated, reopened and new findings. A finding becomes `REMEDIATED` only when the check that found it runs again successfully and no longer sees it. See [[Retest and Delta]].
 
-## Files Pandaward creates
+## Files PandaWard creates
 
 | Path | Commit it? | Contents |
 |---|---|---|

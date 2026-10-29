@@ -1,17 +1,17 @@
-# Pandaward documentation
+# PandaWard documentation
 
-Pandaward is a local, evidence-based application security assessment engine. It runs as a Go CLI and as a Claude Code plugin. It is passive by default, keeps a ledger of what it checked and how, and reports undecided controls as plainly as failed ones.
+PandaWard is a local, evidence-based application security assessment engine. It runs as a Go CLI and as a Claude Code plugin. It is passive by default, keeps a ledger of what it checked and how, and reports undecided controls as plainly as failed ones.
 
-> **Formerly PenSec.** The project was renamed to Pandaward in 0.2.0. Existing projects, approvals and finding IDs carry over; see [Moving from PenSec](https://github.com/ratomirjovanovic/pandaward#moving-from-pensec).
+> **Formerly PenSec.** The project was renamed to PandaWard in 0.2.0. Existing projects, approvals and finding IDs carry over; see [Moving from PenSec](https://github.com/ratomirjovanovic/pandaward#moving-from-pensec).
 
 ## Start here
 
 - [[Installation]]: Claude Code plugin, prebuilt binaries, go install
 - [[Quick Start]]: first scan in five minutes
 - [[Troubleshooting]]: install and usage problems
-- [[Safety Model]]: what Pandaward will and will not do on your machine and network
+- [[Safety Model]]: what PandaWard will and will not do on your machine and network
 
-## Using Pandaward
+## Using PandaWard
 
 - [[CLI Reference]]
 - [[Claude Code Plugin]]: skills, agents, hooks, MCP tools
@@ -33,9 +33,9 @@ Pandaward is a local, evidence-based application security assessment engine. It 
 - [[Writing a Check]]
 - [[Benchmark and Self-Test]]
 - [[Verifying Releases]]
-- [[Comparison]]: how Pandaward relates to other scanners
+- [[Comparison]]: how PandaWard relates to other scanners
 - [[FAQ]]
 
-Current version: **0.2.0** ([releases](https://github.com/ratomirjovanovic/pandaward/releases)).
+Current version: **0.2.3** ([releases](https://github.com/ratomirjovanovic/pandaward/releases)).
 
-Pandaward is alpha software. It is not a certification, attestation or independently signed penetration test.
+PandaWard is alpha software. It is not a certification, attestation or independently signed penetration test.

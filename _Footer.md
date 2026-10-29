@@ -1,1 +1,1 @@
-Pandaward is AGPL-3.0-only. Not a certification or signed penetration test. [Report a vulnerability](https://github.com/ratomirjovanovic/pandaward/security/advisories/new).
+PandaWard is AGPL-3.0-only. Not a certification or signed penetration test. [Report a vulnerability](https://github.com/ratomirjovanovic/pandaward/security/advisories/new).

@@ -9,7 +9,7 @@ pandaward export --bundle review-2026-11.zip                    # latest assessm
 pandaward export --bundle review.zip --assessment asmt_0007     # a specific one
 ```
 
-Pandaward refuses to overwrite an existing file. It prints the manifest SHA-256 at the end. Send that value to the recipient through a different channel than the zip (chat, ticket, phone).
+PandaWard refuses to overwrite an existing file. It prints the manifest SHA-256 at the end. Send that value to the recipient through a different channel than the zip (chat, ticket, phone).
 
 ## Verify
 
@@ -17,7 +17,7 @@ Pandaward refuses to overwrite an existing file. It prints the manifest SHA-256 
 pandaward verify-bundle review-2026-11.zip
 ```
 
-The recipient's Pandaward recomputes every hash, checks it against the manifest and prints the manifest SHA-256. If it matches the value the sender gave, the bundle is exactly what was exported.
+The recipient's PandaWard recomputes every hash, checks it against the manifest and prints the manifest SHA-256. If it matches the value the sender gave, the bundle is exactly what was exported.
 
 ## What is and is not inside
 

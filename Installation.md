@@ -1,15 +1,15 @@
 # Installation
 
-Pandaward is one self-contained binary. Pick the way that fits you:
+PandaWard is one self-contained binary. Pick the way that fits you:
 
 | You want | Use |
 |---|---|
-| Pandaward inside Claude Code (skills, agents, hooks, MCP) | [Claude Code plugin](#claude-code-plugin) |
+| PandaWard inside Claude Code (skills, agents, hooks, MCP) | [Claude Code plugin](#claude-code-plugin) |
 | A command-line tool | [Homebrew or Scoop](#package-managers), a [prebuilt binary](#prebuilt-binary) or [go install](#go-install) |
-| Pandaward in CI or before each commit | [[CI Integration]] |
-| To change Pandaward itself | [Build from source](#build-from-source) |
+| PandaWard in CI or before each commit | [[CI Integration]] |
+| To change PandaWard itself | [Build from source](#build-from-source) |
 
-The current version is **0.2.0**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pandaward/releases).
+The current version is **0.2.3**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pandaward/releases).
 
 ## Claude Code plugin
 
@@ -80,7 +80,7 @@ If any step fails, see [[Troubleshooting]].
 
 ## Package managers
 
-The Pandaward repository is also a Homebrew tap and a Scoop bucket. Both check the download against the SHA-256 in the manifest.
+The PandaWard repository is also a Homebrew tap and a Scoop bucket. Both check the download against the SHA-256 in the manifest.
 
 ```sh
 # macOS and Linux
@@ -94,7 +94,7 @@ scoop bucket add pandaward https://github.com/ratomirjovanovic/pandaward
 scoop install pandaward/pandaward
 ```
 
-Update with `brew upgrade pandaward` or `scoop update pandaward`. Once the winget package is published, `winget install RatomirJovanovic.Pandaward` and `winget upgrade RatomirJovanovic.Pandaward` work as well.
+Update with `brew upgrade pandaward` or `scoop update pandaward`. Once the winget package is published, `winget install RatomirJovanovic.PandaWard` and `winget upgrade RatomirJovanovic.PandaWard` work as well.
 
 ## Prebuilt binary
 
@@ -103,7 +103,7 @@ Each release has binaries for Linux and macOS (amd64 and arm64) and Windows (amd
 ### Linux and macOS
 
 ```sh
-v=v0.2.0
+v=v0.2.3
 os=linux        # or darwin
 arch=amd64      # or arm64
 curl -fLO https://github.com/ratomirjovanovic/pandaward/releases/download/$v/pandaward-$os-$arch
@@ -117,7 +117,7 @@ pandaward version
 ### Windows (PowerShell)
 
 ```powershell
-$v = "v0.2.0"
+$v = "v0.2.3"
 Invoke-WebRequest https://github.com/ratomirjovanovic/pandaward/releases/download/$v/pandaward-windows-amd64.exe -OutFile pandaward.exe
 Invoke-WebRequest https://github.com/ratomirjovanovic/pandaward/releases/download/$v/SHA256SUMS -OutFile SHA256SUMS
 (Get-FileHash pandaward.exe).Hash.ToLower()
@@ -131,7 +131,7 @@ Checksums, signed build provenance and the SBOM can be verified as described in 
 
 ## go install
 
-With Go 1.23 or later:
+With Go 1.26 or later:
 
 ```sh
 go install github.com/ratomirjovanovic/pandaward/cmd/pandaward@latest
@@ -159,7 +159,7 @@ To load a checkout as a plugin while developing, build the binary into `bin/` as
 | Claude Code plugin | auto-update, or `/plugin marketplace update pandaward` plus `claude plugin update`, see [above](#updating-the-plugin) |
 | Homebrew | `brew update && brew upgrade pandaward` |
 | Scoop | `scoop update; scoop update pandaward` |
-| winget | `winget upgrade RatomirJovanovic.Pandaward` |
+| winget | `winget upgrade RatomirJovanovic.PandaWard` |
 | Release binary | download the new binary and `SHA256SUMS`, check them as above, replace the old file |
 | go install | run the same `go install ...@latest` again |
 | Source | `git pull`, then build again |
@@ -168,21 +168,21 @@ To load a checkout as a plugin while developing, build the binary into `bin/` as
 
 ## Uninstalling
 
-### 1. Remove Pandaward itself
+### 1. Remove PandaWard itself
 
 | Installed with | Remove |
 |---|---|
 | Claude Code plugin | `/plugin uninstall pandaward-windows@pandaward` (or `pandaward@pandaward`), then `/plugin marketplace remove pandaward`, then restart Claude Code |
 | Homebrew | `brew uninstall pandaward`, then `brew untap ratomirjovanovic/pandaward` |
 | Scoop | `scoop uninstall pandaward`, then `scoop bucket rm pandaward` |
-| winget | `winget uninstall RatomirJovanovic.Pandaward` |
+| winget | `winget uninstall RatomirJovanovic.PandaWard` |
 | Release binary | delete `pandaward` (for example `/usr/local/bin/pandaward`) or `pandaward.exe` from the folder on your `PATH` |
 | go install | delete `pandaward` from `$(go env GOPATH)/bin` |
 | Source | delete the checkout |
 
 ### 2. Remove project data (optional)
 
-Pandaward keeps everything for a project in `.pandaward/` at the project root:
+PandaWard keeps everything for a project in `.pandaward/` at the project root:
 
 | Path | Contents | Committed? |
 |---|---|---|
@@ -219,16 +219,16 @@ Delete the `pandaward` folder at that location. If you set `PANDAWARD_CONFIG_DIR
 
 - **pre-commit:** delete the `ratomirjovanovic/pandaward` entry from `.pre-commit-config.yaml`; `pre-commit clean` removes the cached hook repository.
 - **GitHub Actions:** delete the `ratomirjovanovic/pandaward` step from your workflows. Results already uploaded as SARIF stay in code scanning until you dismiss or delete them there.
-- **Optional scanners:** Pandaward never installs them, so they stay installed. Remove them with the package manager you used if you no longer need them.
+- **Optional scanners:** PandaWard never installs them, so they stay installed. Remove them with the package manager you used if you no longer need them.
 
-Pandaward writes nothing else: no services, no scheduled tasks, no registry entries, no telemetry and no files outside the locations above.
+PandaWard writes nothing else: no services, no scheduled tasks, no registry entries and no files outside the locations above. If you turned usage telemetry on, `pandaward telemetry off` deletes its unsent counters; see [[FAQ]].
 
 ## Optional scanners
 
-Pandaward works without any other tool. If gitleaks, semgrep, osv-scanner or trivy are installed, it uses them for extra controls. It never installs or downloads them. `pandaward doctor` shows what it found; see [[Optional Scanners]].
+PandaWard works without any other tool. If gitleaks, semgrep, osv-scanner or trivy are installed, it uses them for extra controls. It never installs or downloads them. `pandaward doctor` shows what it found; see [[Optional Scanners]].
 
 ## Requirements
 
 - No runtime dependencies. git is optional and only used read-only to list tracked files and the current commit.
 - Claude Code for the plugin.
-- Go 1.23 or later only for `go install` or source builds.
+- Go 1.26 or later only for `go install` or source builds.

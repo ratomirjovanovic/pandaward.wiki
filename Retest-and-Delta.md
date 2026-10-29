@@ -6,7 +6,7 @@
 pandaward retest --changed
 ```
 
-Pandaward lists the files changed since the last assessment and works out which controls they can affect. Only the adapters behind those controls run again. The others are reported as `CARRIED` and keep their previous decisions, so a one-line fix does not cost a full scan.
+PandaWard lists the files changed since the last assessment and works out which controls they can affect. Only the adapters behind those controls run again. The others are reported as `CARRIED` and keep their previous decisions, so a one-line fix does not cost a full scan.
 
 Changed files come from two sources:
 
