@@ -5,7 +5,7 @@ Every release carries `SHA256SUMS`, a CycloneDX SBOM (`pandaward.cdx.json`) and 
 Quick check with the GitHub CLI:
 
 ```sh
-gh release download v0.2.3 -R ratomirjovanovic/pandaward
+gh release download v0.2.5 -R ratomirjovanovic/pandaward
 sha256sum -c SHA256SUMS
 gh attestation verify pandaward-linux-amd64 -R ratomirjovanovic/pandaward
 ```

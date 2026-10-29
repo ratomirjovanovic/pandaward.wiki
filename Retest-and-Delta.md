@@ -39,7 +39,8 @@ pandaward diff --json
 | reopened | observed in the later assessment, not in the earlier one, but seen at some point before it |
 | remediated | observed in the earlier assessment; its check completed in the later one and no longer sees it |
 | stale | observed in the earlier assessment; its check did not complete in the later one, so nothing is known |
+| moved | observed in both, but its file was moved or renamed; same finding ID, not a fix |
 | waived | marked false positive or accepted risk between the two assessments |
 | unchanged | observed in both |
 
-Findings are matched by fingerprint (rule, file, stable key and the normalized redacted line), so moving code does not show up as one fix and one new finding.
+Assessments are compared by finding ID. A finding keeps its ID when code moves within a file and when its file is moved or renamed, so neither shows up as one fix and one new finding. See [[Findings Lifecycle]] for how identical hits and moved files are matched.

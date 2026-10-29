@@ -29,7 +29,7 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `report` | `--format html,markdown,json,sarif,csv`, `--out <dir>` | Render reports |
 | `evidence show <ev_id>` | | Print a redacted evidence record after integrity check |
 | `evidence verify` | | Verify all evidence of the latest assessment |
-| `diff [FROM TO]` | `--json` | New, reopened, remediated, stale and waived findings between two assessments (default: previous and latest) |
+| `diff [FROM TO]` | `--json` | New, reopened, remediated, moved, stale and waived findings between two assessments (default: previous and latest) |
 | `export` | `--bundle <out.zip>`, `--assessment <ID>` | Report, redacted evidence and a SHA-256 manifest for a reviewer. See [[Evidence Bundles]] |
 | `verify-bundle <bundle.zip>` | | Recompute and check every hash in a bundle |
 | `events` | `--n <count>` | Recent audit events |

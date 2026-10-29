@@ -24,7 +24,9 @@ stateDiagram-v2
 
 - If the collector that found an issue did not run or failed, the finding stays open and is marked `STALE` instead of being closed.
 - Editing a file marks its findings `STALE` until the next scan.
-- Fingerprints use the rule, the file, a stable key and the normalized redacted line, not line numbers, so moving code does not create duplicates.
+- Fingerprints use the rule, the file, a stable key and the normalized redacted line, not line numbers, so moving code within a file does not create duplicates.
+- Identical hits of one rule in one file are told apart by position: they are matched to their findings in line order with the smallest total shift. Fixing one of them remediates that one, and lines added above them keep each finding on its own hit.
+- When a file is moved or renamed, its findings follow it. A finding whose file is gone continues under the new path when the same collector reports the same rule, key and line there; it keeps its ID, status and triage, `pandaward events` records `moved from <old> to <new>`, and retest and `diff` report it as moved, not fixed. If the collector reports no line (semgrep without a login), the new file must have exactly the content the old one had, otherwise the old finding is remediated and a new one opened.
 
 ## Triage
 

@@ -10,7 +10,7 @@ These points describe documented PandaWard behavior. Each one links to the page 
 |---|---|---|
 | Undecided controls | Reported as `BLOCKED`, `UNSUPPORTED`, `INCONCLUSIVE`, `ERROR` or `STALE`, never counted as secure | [[Coverage and Statuses]] |
 | Coverage | Decisive coverage = (`PASS` + `FAIL`) / applicable controls; zero after files change until you re-scan | [[Coverage and Statuses]] |
-| Finding lifecycle | Fingerprinted across runs; `REMEDIATED` only after the check runs again and no longer sees the problem | [[Findings Lifecycle]], [[Retest and Delta]] |
+| Finding lifecycle | Fingerprinted across runs; `REMEDIATED` only after the check runs again and no longer sees the problem; moved files keep their findings and triage | [[Findings Lifecycle]], [[Retest and Delta]] |
 | Evidence | Redacted, SHA-256 addressed records; bundles can be verified by a reviewer | [[Evidence Bundles]] |
 | Secrets in output | Masked before they are stored, printed, reported or returned to a model | [[Safety Model]] |
 | Cross-domain links | Edges such as `BC1` (identity to authorization) created from shared assets, with their own status | [[Cross-Domain Edges]] |
