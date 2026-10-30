@@ -23,6 +23,8 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `findings accept-risk <ID>` | `--by`, `--note`, `--expires YYYY-MM-DD` | Accept risk for at most one year |
 | `findings reopen <ID>` | `--by`, `--note` | Reopen |
 | `findings confirm <ID>` | `--by`, `--note` | Human confirmation of a hypothesis |
+| `findings remediated <ID>` | `--by`, `--note` | Close a fixed finding no collector re-checks, such as a reviewer finding; reopens if observed again |
+| `findings apply --file decisions.json` | `--by` | Record many decisions at once, all or nothing: a JSON array of `{"finding_id", "action", "note", "expires"}`, action `confirm`, `false-positive`, `accept-risk` (needs `expires`), `remediated` or `reopen` |
 | `graph` | `--format text\|mermaid\|json` | Domains and edges |
 | `routes` | `--json`, `--service <dir>`, `--kind <kind>` | Discovered entrypoints with file and line: HTTP routes with router prefixes resolved, GraphQL operations, gRPC services, queue consumers, cron jobs |
 | `fix-plan` | `--json` | Ordered remediation grouped by rule |

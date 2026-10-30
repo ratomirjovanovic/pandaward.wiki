@@ -16,6 +16,7 @@ stateDiagram-v2
     OPEN --> REMEDIATED: collector ran OK and no longer observes it
     REMEDIATED --> REOPENED: observed again
     REOPENED --> REMEDIATED
+    OPEN --> REMEDIATED: human, with note (findings no collector re-checks)
     OPEN --> FALSE_POSITIVE: human, with note
     OPEN --> RISK_ACCEPTED: human, with note and expiry
     RISK_ACCEPTED --> REOPENED: expiry passed and still observed
@@ -35,7 +36,10 @@ pandaward findings show PW-0007
 pandaward findings false-positive PW-0007 --by "Jane" --note "value is a compile-time constant"
 pandaward findings accept-risk PW-0003 --by "Jane" --note "internal admin tool" --expires 2027-03-01
 pandaward findings confirm PW-0012 --by "Jane" --note "reproduced with two test tenants"
+pandaward findings remediated PW-0012 --by "Jane" --note "fixed in #42"
 ```
+
+`remediated` (from 0.2.8) closes a finding that no collector re-checks, mostly the specialist reviewers' findings (`review.*`), once you have fixed it. A finding a rule reported closes by itself on the next scan; if you mark one remediated and the rule still sees it, it becomes `REOPENED`, and so does a reviewer finding when a review records the same issue again. Marking a hypothesis remediated also confirms it.
 
 Every change records the reviewer and note and appends an audit event (`pandaward events`).
 
