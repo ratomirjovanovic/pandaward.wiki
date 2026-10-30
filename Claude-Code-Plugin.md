@@ -6,10 +6,11 @@ Install it with `/plugin marketplace add ratomirjovanovic/pandaward` and then `/
 
 You do not need the commands below. Ask Claude to check the project's security (or run `/pandaward:start`) and it does the rest:
 
-1. Scans the project, has read-only specialist agents review what automation could not decide, triages the results, builds the fix plan and writes the reports, with a live checklist. While the reviewers work you see their progress live (see [Reviewer progress](#reviewer-progress)).
-2. Asks one question at the end: fix the plan (all steps or the first N), record the triage results, install missing optional scanners, or nothing.
-3. Carries out what you chose without further prompts: one fix at a time with a retest after each, disposition changes through the confirmation prompt described under [Hooks](#hooks), and fresh reports at the end.
-4. Keeps watching for the rest of the session: after every turn that edits code, the Stop hook retests the changed files and Claude tells you about anything new or reopened.
+1. Asks once per project whether you want to send reports about wrong and missed findings to the PandaWard project, and how (see [Feedback](#feedback)).
+2. Scans the project, has read-only specialist agents review what automation could not decide, triages the results, builds the fix plan and writes the reports, with a live checklist. While the reviewers work you see their progress live (see [Reviewer progress](#reviewer-progress)).
+3. Asks one question at the end: fix the plan (all steps or the first N), record the triage results, install missing optional scanners, or nothing.
+4. Carries out what you chose without further prompts: one fix at a time with a retest after each, disposition changes through the confirmation prompt described under [Hooks](#hooks), feedback reports if you chose to send them, and fresh reports at the end.
+5. Keeps watching for the rest of the session: after every turn that edits code, the Stop hook retests the changed files and Claude tells you about anything new or reopened.
 
 What stays with you: revoking leaked secrets at the provider, confirming disposition changes in the prompt, product decisions a fix depends on, and network tests, which need a scope you approve in your own terminal ([[Network Testing]]).
 
@@ -32,7 +33,7 @@ Asking in your own words works for single steps too, for example "what is still 
 | `/pandaward:report` | Render reports |
 | `/pandaward:doctor` | Tool check |
 | `/pandaward:test` | Network test flow; only you can start it |
-| `/pandaward:feedback [PW-ID\|missed]` | Prepare a report about a wrong or missed finding for the PandaWard project; you review and submit it |
+| `/pandaward:feedback [PW-ID\|missed]` | Report wrong or missed findings to the PandaWard project: one by hand, or every report not sent yet after one confirmation |
 
 ## Agents
 
@@ -53,7 +54,7 @@ All agents are read-only and record only hypotheses.
 | Event | Behavior |
 |---|---|
 | SessionStart | Adds a short ledger summary (latest assessment, coverage, open findings) and the suggested next step, which Claude offers and runs instead of asking you to type it |
-| PreToolUse | Asks before approvals, network tests, disposition changes, direct ledger access and manifest edits; denies edits to `.pandaward/private/` |
+| PreToolUse | Asks before approvals, network tests, disposition changes, sending feedback reports (listing each one), direct ledger access and manifest edits; denies edits to `.pandaward/private/` |
 | PostToolUse | Marks edited files as stale so coverage is not overstated; for `pandaward:*` reviewers, records the files they read, their searches and recorded hypotheses |
 | SubagentStart, SubagentStop | Record when a `pandaward:*` reviewer starts and finishes |
 | Stop | After a turn that edited files, runs a changed-only passive retest (at most 40 seconds) and hands new or reopened findings back to Claude |
@@ -72,6 +73,18 @@ Reviewers run in the background, so the guided assessment shows what they are do
 
 The hooks write to `.pandaward/private/progress.jsonl`, only for agents named `pandaward:*`. They record file names and search patterns, never file contents. `pandaward progress` shows the same view in a terminal ([[CLI Reference]]).
 
+## Feedback
+
+PandaWard is open source, and its rules are fixed from reports of false positives and missed issues. The first `/pandaward:start` in a project asks once how to handle them and stores the answer privately for you:
+
+| Choice | What happens |
+|---|---|
+| `batch` (recommended) | After triage, Claude lists every report not sent yet and sends them in one step; the PreToolUse hook shows you each report before anything is sent |
+| `ask` | Claude offers the reports and asks first |
+| `off` | Claude never offers them |
+
+Reports are one per rule: the false positives you closed, grouped with their count and file types, and missed issues that PandaWard finds itself, namely reviewer findings you confirmed that no rule reported for the same control in the same file. A report holds rule metadata, counts, file types and versions, never paths or code. With the GitHub CLI signed in, the reports are filed as issues, or added to an open report about the same rule with a comment and a :+1:; without it, Claude gives you prefilled issue links. Change the choice with `pandaward feedback mode ask|batch|off`. Details: [docs/FEEDBACK.md](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/FEEDBACK.md).
+
 ## MCP tools
 
 | Tool | Arguments | Effect |
@@ -88,6 +101,7 @@ The hooks write to `.pandaward/private/progress.jsonl`, only for agents named `p
 | `pandaward_build_report` | `formats` | writes reports |
 | `pandaward_record_hypothesis` | `control_id`, `file`, `start_line`, `end_line`, `title`, `severity`, `rationale`, `fix`, `proposer` | records a HYPOTHESIS finding |
 | `pandaward_prepare_feedback` | `kind`, `finding_id`, `rule`, `file`, `line`, `note`, `include_path`, `include_snippet` | prepares a report and a prefilled issue link; sends nothing |
+| `pandaward_pending_feedback` | | lists the feedback reports not sent yet and your feedback mode; sends nothing |
 | `pandaward_request_active_test` | | explains authorization; never executes |
 
 Arguments are validated strictly; unknown fields are rejected. Every response carries a notice that repository-derived fields are untrusted data. The tool names, inputs and annotations are frozen; see [Schemas and compatibility](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/SCHEMAS.md).

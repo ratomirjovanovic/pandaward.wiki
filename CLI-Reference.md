@@ -37,6 +37,9 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `feedback false-positive <ID>` | `--note`, `--include-path`, `--include-snippet`, `--json` | Prepare a report about a wrong finding; prints a prefilled issue link, sends nothing |
 | `feedback false-negative` | `--rule <id>`, `--file`, `--line`, `--note`, `--include-path`, `--include-snippet`, `--json` | Prepare a report about a missed issue |
 | `feedback summary` | | Rules this project closed as false positives |
+| `feedback pending` | `--json` | Reports not sent yet, one per rule: closed false positives and missed issues (confirmed reviewer findings no rule reported) |
+| `feedback submit` | `--yes`, `--json` | Shows the pending reports and asks, then files them with `gh` (or comments on an open report about the same rule) or prints prefilled links; `--yes` skips the question, which the plugin hook then asks |
+| `feedback mode [ask\|batch\|off]` | `--json` | Prints or sets how the guided review handles feedback in this project |
 
 ## Network-active (human authorization required)
 

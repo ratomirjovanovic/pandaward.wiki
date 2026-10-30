@@ -38,3 +38,5 @@ pandaward findings confirm PW-0012 --by "Jane" --note "reproduced with two test 
 ```
 
 Every change records the reviewer and note and appends an audit event (`pandaward events`).
+
+A false positive you close, or a reviewer finding you confirm that no rule caught, can go back to the PandaWard project as a report so the rule gets fixed: `pandaward feedback pending` lists them and `pandaward feedback submit` sends them after asking ([[Claude Code Plugin]]).
