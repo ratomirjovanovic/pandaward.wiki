@@ -17,6 +17,7 @@ scan:
   fail_on_adapter_error: true
   allow_tool_network: false     # lets optional scanners fetch advisory data; never targets
   semgrep_config: ""            # local rules path, or a registry pack with allow_tool_network
+  semgrep_include_tests: false  # true keeps results of non-bundled rules in test and fixture files
   adapters: [builtin-inventory, builtin-secrets, builtin-code, builtin-cicd, builtin-infra,
              builtin-supply, builtin-mobile, apktool, mobsf, gitleaks, semgrep, osv-scanner, trivy]
   sarif_files: []               # extra SARIF files to import, relative to the project root
