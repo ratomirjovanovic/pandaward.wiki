@@ -13,7 +13,7 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `assess` | `--fail-on <sev>`, `--format <list>`, `--json`, `--ascii`, `--no-banner` | The whole local assessment: init if needed, scan with progress, reports and a summary with next steps |
 | `init` | `--force` | Create `.pandaward/`, config and ledger; print inventory summary |
 | `plan` | `--json` | Controls with planned status and reason, candidate edges, inventory gaps |
-| `scan` | `--json`, `--quiet`, `--fail-on <sev>` | Passive scan |
+| `scan` | `--json`, `--quiet`, `--fail-on <sev>` | Passive scan. Progress lines on stderr: the plan (files, adapters, expected time), then the step, a percentage and the time left for each adapter, and a line every 20 seconds while one runs long (from 0.2.9) |
 | `retest` | as `scan`, plus `--changed` | Files changed since the last assessment, re-scan, delta. `--changed` re-runs only the adapters whose controls the changes affect and carries the rest over. See [[Retest and Delta]] |
 | `status` | `--json` | Coverage, findings, stale files, blockers, next action |
 | `findings` | `--all`, `--json` | List open findings (`--all` includes closed ones) |

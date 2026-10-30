@@ -12,7 +12,7 @@ pandaward fix-plan   # ordered remediation
 pandaward report     # .pandaward/reports/*.html, .md, .json, .sarif
 ```
 
-`pandaward assess` runs init, scan and reports in one step.
+`pandaward assess` runs init, scan and reports in one step. Its progress bar is weighted by how long each adapter is expected to take, estimated from the code size on the first scan and from recorded durations after that, and shows the time left.
 
 In Claude Code there is nothing to type beyond asking Claude to check the project's security, or `/pandaward:start`. Claude runs the whole assessment, asks one question at the end and carries out what you choose, retesting after every fix and after later edits. See [Hands-free use](Claude-Code-Plugin#hands-free-use).
 
