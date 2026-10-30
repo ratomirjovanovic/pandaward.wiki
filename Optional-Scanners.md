@@ -4,7 +4,7 @@ PandaWard uses these only if you installed them. It never downloads or installs 
 
 | Adapter | Control | Network | Notes |
 |---|---|---|---|
-| gitleaks | E-005 | no | runs `detect --no-git --redact`; values are redacted by gitleaks and again by PandaWard |
+| gitleaks | E-005 | no | runs `detect --no-git --redact`; values are redacted by gitleaks and again by PandaWard. In a git repository, a hit in a file git ignores and does not track (such as `.env.local`) is listed as info and does not fail E-005 (from 0.2.9) |
 | semgrep | D-006 | only for registry packs | runs PandaWard's bundled offline rules (SSRF, path traversal, template injection; see [`rules/`](https://github.com/ratomirjovanovic/pandaward/tree/main/rules)) plus `.pandaward/semgrep/` and `scan.semgrep_config`; results in test and fixture files are skipped unless `scan.semgrep_include_tests: true` (from 0.2.9); `--config auto` is refused because it sends project metadata; metrics are off |
 | osv-scanner | I-003 | yes | queries the OSV database; needs `scan.allow_tool_network: true` |
 | trivy | J-005 | yes | `trivy config` for IaC; needs `scan.allow_tool_network: true` |
