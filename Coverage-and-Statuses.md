@@ -17,3 +17,11 @@ Decisive coverage = (`PASS` + `FAIL`) / applicable controls. When files changed 
 `NOT_APPLICABLE` is decided automatically from the inventory (for example no Android manifest means K controls are N/A). Review these decisions: a missed asset is an inventory gap, not proof of absence.
 
 Edges have their own status derived from linked controls: any `FAIL` makes the edge `FAIL`; any undecided control makes it `BLOCKED`; only all `PASS` makes it `PASS`. A domain passing on its own never hides a failed edge.
+
+## How a control was decided and what decides the rest (from 0.2.12)
+
+Every decided control is counted as automatic (a static or external adapter in a passive scan), runtime (an approved runtime profile) or attested (a recorded human review; not available yet). Not-applicable controls stay outside the percentage.
+
+Every control that is still open gets one sentence saying exactly what decides it: install a tool, allow advisory lookups, approve a scope manifest and run a profile, triage its suspected findings, or review it manually. `pandaward status`, the assess summary and the reports group these as the path to 100%.
+
+A runtime verdict lasts across passive scans while the scope approval it ran under is valid and the files it depends on are unchanged; otherwise it becomes STALE with the reason, until the profile runs again.
