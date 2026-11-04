@@ -9,7 +9,7 @@ PandaWard is one self-contained binary. Pick the way that fits you:
 | PandaWard in CI or before each commit | [[CI Integration]] |
 | To change PandaWard itself | [Build from source](#build-from-source) |
 
-The current version is **0.2.10**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pandaward/releases).
+The current version is **0.2.11**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pandaward/releases).
 
 ## Claude Code plugin
 
@@ -103,7 +103,7 @@ Each release has binaries for Linux and macOS (amd64 and arm64) and Windows (amd
 ### Linux and macOS
 
 ```sh
-v=v0.2.10
+v=v0.2.11
 os=linux        # or darwin
 arch=amd64      # or arm64
 curl -fLO https://github.com/ratomirjovanovic/pandaward/releases/download/$v/pandaward-$os-$arch
@@ -117,7 +117,7 @@ pandaward version
 ### Windows (PowerShell)
 
 ```powershell
-$v = "v0.2.10"
+$v = "v0.2.11"
 Invoke-WebRequest https://github.com/ratomirjovanovic/pandaward/releases/download/$v/pandaward-windows-amd64.exe -OutFile pandaward.exe
 Invoke-WebRequest https://github.com/ratomirjovanovic/pandaward/releases/download/$v/SHA256SUMS -OutFile SHA256SUMS
 (Get-FileHash pandaward.exe).Hash.ToLower()

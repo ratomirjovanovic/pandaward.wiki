@@ -27,6 +27,7 @@ An edge's status comes from its linked controls:
 | `FQ1` | State machine -> race | Concurrent requests bypass idempotency | `payments` | F-002, Q-002 |
 | `HJ1` | Web headers -> CDN/edge config | Edge overrides CSP or cache policy | `headers_observed`, `deploy_config` | H-003, H-004, J-004 |
 | `IN1` | Action dependency -> CI integrity | Unpinned third-party action may change code | `third_party_actions` | N-001 |
+| `IP1` | Agent instructions and MCP tool text -> agent actions | A copied skill, rules file or third-party MCP tool description carries hidden or injected instructions that steer the agent | `agent_text` | P-004 |
 | `BK1` | Mobile identity -> Android storage | Token copied to Android insecure storage | `android`, `auth` | K-001, K-003 |
 | `BL1` | Mobile identity -> iOS keychain | Session material stored outside platform controls | `ios`, `auth` | L-001, L-002 |
 | `JP1` | IAM -> MCP credentials | Agent receives wider credentials than the tool requires | `mcp_config` | P-002 |

@@ -1,6 +1,6 @@
 # Control catalog
 
-Catalog version `2026.11-m1`. Generated from `pandaward capabilities --json`.
+Catalog version `2026.11-m2`. Generated from `pandaward capabilities --json`.
 
 ## Domains
 
@@ -99,6 +99,7 @@ Control titles are narrow on purpose: `PASS` means exactly what the title says a
 | `P-001` | P | static | Model output is not executed as code or shell | `llm` | CWE-94 |
 | `P-002` | P | static | MCP server configs pinned and free of inline credentials | `mcp_config` | CWE-829, CWE-798 |
 | `P-003` | P | runtime | Prompt-injection and tool-authorization cases tested | `llm` |  |
+| `P-004` | P | static | Agent instructions and tool descriptions free of hidden or injected instructions | `agent_text` | CWE-1427 |
 | `Q-001` | Q | manual | Rate limiting applied to authentication and expensive routes | `web` | API4:2023, CWE-770 |
 | `Q-002` | Q | runtime | Concurrency and duplicate-action tests on stateful flows | `payments` | CWE-362 |
 | `R-001` | R | static | All evidence artifacts of this assessment verify against recorded SHA-256 | `any` |  |

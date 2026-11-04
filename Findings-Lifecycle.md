@@ -43,4 +43,6 @@ pandaward findings remediated PW-0012 --by "Jane" --note "fixed in #42"
 
 Every change records the reviewer and note and appends an audit event (`pandaward events`).
 
+A signal you mark as a false positive stops counting toward its control on the next full scan (`pandaward retest`, not `--changed`), as long as the code on the flagged line is unchanged; the control reason names how many were dismissed and by whom, and a control left with none is PASS. Triage itself never changes a control. Signals without a code snippet (a missing lockfile, osv, trivy and similar) and risk-accepted findings still count (from 0.2.11).
+
 A false positive you close, or a reviewer finding you confirm that no rule caught, can go back to the PandaWard project as a report so the rule gets fixed: `pandaward feedback pending` lists them and `pandaward feedback submit` sends them after asking ([[Claude Code Plugin]]).
