@@ -1,6 +1,6 @@
 # Control catalog
 
-Catalog version `2026.10-m5`. Generated from `pandaward capabilities --json`.
+Catalog version `2026.11-m1`. Generated from `pandaward capabilities --json`.
 
 ## Domains
 
@@ -49,6 +49,7 @@ Control titles are narrow on purpose: `PASS` means exactly what the title says a
 | `C-001` | C | runtime | Object-level authorization enforced on parameterized routes (BOLA) | `param_routes` | API1:2023, CWE-639 |
 | `C-002` | C | runtime | Function-level authorization enforced on privileged routes | `admin_routes` | API5:2023, CWE-285 |
 | `C-003` | C | manual | Authorization checks reviewed for every route handler | `web` | CWE-862 |
+| `C-004` | C | static | Row-level security policies do not let users write privileged columns | `sql_migrations` | CWE-269 |
 | `D-001` | D | static | No dynamic code evaluation (eval/new Function/exec of strings) | `code` | CWE-95 |
 | `D-002` | D | static | No shell command construction through a shell interpreter | `code` | CWE-78 |
 | `D-003` | D | static | No SQL statements built by string concatenation or interpolation | `code` | CWE-89 |
@@ -67,6 +68,7 @@ Control titles are narrow on purpose: `PASS` means exactly what the title says a
 | `H-001` | H | static | No raw HTML injection sinks (innerHTML, dangerouslySetInnerHTML, v-html, |safe) | `code` | CWE-79 |
 | `H-002` | H | static | CORS is not configured as wildcard together with credentials | `web` | CWE-942 |
 | `H-003` | H | runtime | Security response headers present on approved deployed target | `any` | CWE-693 |
+| `H-004` | H | static | Content-Security-Policy declared in deploy or framework header config does not allow unsafe inline or eval script | `csp_config` | CWE-693 |
 | `I-001` | I | static | Every package manifest has a committed lockfile | `packages` | CWE-829 |
 | `I-002` | I | static | Dependencies with install-time scripts are listed for review | `npm_lock` | CWE-506 |
 | `I-003` | I | external | No known-vulnerable dependencies in an advisory database | `packages` | CWE-1395 |
