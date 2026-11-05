@@ -12,10 +12,10 @@ Two profiles send traffic, from v0.1.5:
 ## 1. Write the scope manifest
 
 ```sh
-pandaward scope init
+pandaward scope init            # or --print to see the draft, --target <url> for a non-local target
 ```
 
-Edit `.pandaward/scope.yaml` yourself:
+`scope init` drafts the manifest from the project: local dev URLs from package scripts and `.env.example` files as targets (a non-local URL only with `--target`), commented identities for the roles found in code, and commented authorization checks for the readable routes, with dynamic segments as `<placeholders>`. It never overwrites an existing file. The authorization block stays empty, so the draft cannot run until you complete it. Edit `.pandaward/scope.yaml` yourself:
 
 ```yaml
 schema_version: 1
@@ -77,7 +77,7 @@ pandaward doctor                         # shows whether ZAP was found
 pandaward test --profile staging-active
 ```
 
-Install [ZAP](https://www.zaproxy.org/download/) yourself; it needs Java 17 or later. PandaWard looks for `zap.sh`, `zap.bat` or `zaproxy` on `PATH`, then in the default install location, and `runtime.zap_path` in `.pandaward/config.yaml` overrides both (see [[Configuration]]). PandaWard never installs or downloads ZAP.
+Install [ZAP](https://www.zaproxy.org/download/) yourself (`winget install --id ZAP.ZAP -e`, `brew install --cask zap` or `sudo snap install zaproxy --classic`); it needs Java 17 or later. When it is missing, M-001 and D-005 are BLOCKED with the install command for your OS. PandaWard looks for `zap.sh`, `zap.bat` or `zaproxy` on `PATH`, then in the default install location, and `runtime.zap_path` in `.pandaward/config.yaml` overrides both (see [[Configuration]]). PandaWard never installs or downloads ZAP.
 
 What happens:
 
@@ -148,6 +148,21 @@ export PANDAWARD_ID_CAROL="Bearer eyJ..."
 export PANDAWARD_ID_OLD="Bearer eyJ..."
 pandaward test --profile staging-active
 ```
+
+Or let a project command create the identities before the run and remove them after it (from 0.2.13):
+
+```yaml
+identity_provisioning:
+  provision: [node, scripts/pandaward-identities.mjs, create]
+  cleanup: [node, scripts/pandaward-identities.mjs, delete]
+  timeout_seconds: 60        # per command, 1-300, default 60
+```
+
+- Each command is an argument list, run without a shell from the project root, and only under an approved manifest.
+- `provision` prints `{"credentials": {"PANDAWARD_ID_ALICE": "Bearer ...", ...}}`. Keys must be `value_env` names of the identities; anything else stops the run before the first request. A key it leaves out is read from the environment.
+- `cleanup` gets the same JSON on stdin and runs after the test, also when it failed.
+- The values stay in memory and never reach the ledger, evidence, reports or progress output. A failing command's stderr is not repeated.
+- The approval binds the commands and the content of every project file they name; editing the script after approval invalidates it. `pandaward scope approve` lists both.
 
 The variable holds the full header value, for example `Bearer <token>` for `Authorization` or `session=<id>` for `Cookie`. It is read when the test starts and never written anywhere. If any variable is empty, the run stops before the first request.
 

@@ -43,11 +43,19 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `feedback submit` | `--yes`, `--json` | Shows the pending reports and asks, then files them with `gh` (or comments on an open report about the same rule) or prints prefilled links; `--yes` skips the question, which the plugin hook then asks |
 | `feedback mode [ask\|batch\|off]` | `--json` | Prints or sets how the guided review handles feedback in this project |
 
+## Manual controls
+
+| Command | Flags | Description |
+|---|---|---|
+| `attest --list` / `attest <control> --show` | `--json` | Proposed and decided attestations of A-004, C-003, F-001, O-001 and Q-001, with every citation |
+| `attest <control>` | `--accept\|--reject`, `--by <name>`, `--note` | Decide a reviewer's proposal; refused when a cited file changed since it was proposed. When an agent runs it, the plugin hook asks you |
+| `attest --propose` | `--file <json>` | Record a proposal from a file (reviewers normally use the MCP tool `pandaward_propose_attestation`) |
+
 ## Network-active (human authorization required)
 
 | Command | Flags | Description |
 |---|---|---|
-| `scope init` | | Write the scope template |
+| `scope init` | `--print`, `--target <url>` | Draft `.pandaward/scope.yaml` from the project (local dev URLs, roles found in code, readable routes); never overwrites, the draft is not approved |
 | `scope show` / `validate` | | Show manifest hash, targets, approval, problems |
 | `scope approve` | `--by <name>`, `--hours <1-72>` | Approve the current manifest; interactive terminal only |
 | `scope revoke` | | Revoke approvals |
