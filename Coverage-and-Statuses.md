@@ -7,7 +7,7 @@
 | `SUSPECTED` | Heuristic signal without proof | no |
 | `INCONCLUSIVE` | Ran but could not decide | no |
 | `BLOCKED` | Missing tool, approval or human review | no |
-| `UNSUPPORTED` | No implemented adapter (for example runtime profiles) | no |
+| `UNSUPPORTED` | No implemented adapter for the control | no |
 | `ERROR` | The adapter failed | no |
 | `STALE` | Inputs changed since the decision | no |
 | `NOT_APPLICABLE` | No matching assets; automatic reason shown | excluded from the denominator |
@@ -20,7 +20,7 @@ Edges have their own status derived from linked controls: any `FAIL` makes the e
 
 ## How a control was decided and what decides the rest (from 0.2.12)
 
-Every decided control is counted as automatic (a static or external adapter in a passive scan), runtime (an approved runtime profile) or attested (a verdict a reviewer proposed with cited evidence and a person accepted with `pandaward attest`, from 0.2.13; it turns STALE when a cited file or the catalog changes, or after `attest.max_age_days`). Not-applicable controls stay outside the percentage.
+Every decided control is counted as automatic (a static or external adapter in a passive scan), runtime (an approved runtime profile) or attested (a verdict a reviewer proposed with cited evidence and a person accepted with `pandaward attest`, from 0.2.14; it turns STALE when a cited file or the catalog changes, or after `attest.max_age_days`). Not-applicable controls stay outside the percentage.
 
 Every control that is still open gets one sentence saying exactly what decides it: install a tool, allow advisory lookups, approve a scope manifest and run a profile, triage its suspected findings, or review it manually. `pandaward status`, the assess summary and the reports group these as the path to 100%.
 

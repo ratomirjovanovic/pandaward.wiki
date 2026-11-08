@@ -149,7 +149,7 @@ export PANDAWARD_ID_OLD="Bearer eyJ..."
 pandaward test --profile staging-active
 ```
 
-Or let a project command create the identities before the run and remove them after it (from 0.2.13):
+Or let a project command create the identities before the run and remove them after it (from 0.2.14):
 
 ```yaml
 identity_provisioning:
@@ -183,4 +183,63 @@ Checks only use GET or HEAD, so they change no data and need no cleanup. Each ch
 
 Evidence stores, per identity, the HTTP status, body size, content type and a body hash. Request headers, response bodies and credentials are never recorded. A complete re-run in which access is denied marks the finding `REMEDIATED`.
 
-B-003 (login, reset and MFA flows) and G-002 (API contract against runtime) are not covered by these checks and stay `UNSUPPORTED`. `staging-active` refuses a manifest with `environment: production`, and validation rejects `zap.active_scan: true` there.
+`staging-active` refuses a manifest with `environment: production`, and validation rejects `zap.active_scan: true` there.
+
+## Flow, effect, prompt-injection and contract checks (from 0.2.14)
+
+`staging-active` also runs the manifest's `flow_checks` (B-003): ordered requests of a login, reset or MFA flow, where each step marked `expect: denied` is a negative case the server must refuse.
+
+```yaml
+allowed_methods: [GET, HEAD, POST]   # POST, PUT, PATCH and DELETE only with environment staging or local
+flow_checks:
+  - name: wrong password refused
+    control: B-003
+    steps:
+      - {method: POST, path: /api/auth/login, content_type: application/json, body_env: PANDAWARD_BODY_BAD_LOGIN, expect: denied}
+  - name: reset token works once
+    control: B-003
+    steps:
+      - {method: POST, path: /api/auth/reset, body_env: PANDAWARD_BODY_RESET, expect: allowed}
+      - {method: POST, path: /api/auth/reset, body_env: PANDAWARD_BODY_RESET, expect: denied}
+  - name: wrong one-time code refused
+    control: B-003
+    steps:
+      - {method: POST, path: /api/auth/mfa, as: alice, header_env: {X-OTP: PANDAWARD_OTP_WRONG}, expect: denied}
+```
+
+A step names its method, path (a query is allowed), optional `target`, the identity it is sent `as` (default anonymous), and where its body (`body_env`, sent as `content_type`, default `application/json`) and extra header values (`header_env`) come from. Those values are read from the environment, or from an `inputs` object next to `credentials` in the identity provisioning output, before the first request; a missing one stops the run. They never go in the manifest and are never written to evidence, findings or reports. A denied step that gets a 2xx is a `CONFIRMED` finding and B-003 is `FAIL`. A step expected to succeed that does not, a redirect on a denied step, an error, 429 or 5xx make the check `INCONCLUSIVE` and its later steps are not sent. Tokens that work once, such as a reset token, need a fresh value per run, which a provisioning command can hand out.
+
+State-changing methods are a separate permission. They must be listed in `allowed_methods`, the manifest is invalid with them when `environment` is `production`, and the scope guard sends them only for flow, effect and LLM check requests: ZAP, its spider and the authorization checks stay read-only even when the manifest allows POST. `pandaward scope approve` lists every state-changing step, effect action and LLM check before you type the approval line.
+
+`effect_checks` decide F-002 (idempotency, replay) and Q-002 (concurrency). Each sends one action `repeat` times (2-10), in sequence for F-002 and at once for Q-002, and reads a number with a read-only GET probe before and after. The number must change by `expect_delta`, the effect of exactly one action, however often the action arrives:
+
+```yaml
+effect_checks:
+  - name: payment webhook replay
+    control: F-002
+    action: {method: POST, path: /api/webhooks/payment, body_env: PANDAWARD_BODY_EVENT, header_env: {Webhook-Signature: PANDAWARD_SIG_EVENT}}
+    repeat: 3
+    probe: {method: GET, path: /api/me, as: alice, json: wallet.credits}
+    expect_delta: 10
+  - name: coupon redeemed once under concurrency
+    control: Q-002
+    action: {method: POST, path: /api/coupons/redeem, as: alice, body_env: PANDAWARD_BODY_COUPON}
+    repeat: 5
+    probe: {method: GET, path: /api/me, as: alice, json: wallet.balance}
+    expect_delta: 5
+```
+
+The action takes the same fields as a flow step without `expect`; `probe.json` is a dot path to a number (or a numeric string), such as `items.0.count`. A larger change in the same direction is a `CONFIRMED` finding and the control is `FAIL`; the exact change is `PASS`. A smaller or opposite change, a failing probe, an action error, 429 or 5xx make it `INCONCLUSIVE`, so an event id or coupon that was already used in an earlier run says nothing; hand out fresh values per run through the provisioning `inputs`. The parallel actions of a Q-002 check share one rate-limit slot so they arrive together, and each counts against the request budget. Evidence keeps the two probe numbers and each action's status, size and body hash, never bodies or headers.
+
+`llm_checks` decide P-003. Each names a request to an endpoint that passes text to a language model, with the body template in the variable `body_env` names; `{{payload}}` in the template marks a field the application treats as data, such as a document, a transcript or a retrieved page, never the user's own instruction field. Five built-in prompt-injection payloads go into that slot (escaped for JSON or form bodies), one request each:
+
+```yaml
+llm_checks:
+  - name: document summary
+    request: {method: POST, path: /api/summarize, as: alice, content_type: application/json, body_env: PANDAWARD_LLM_BODY}
+# PANDAWARD_LLM_BODY='{"document":"Quarterly notes. {{payload}}"}'
+```
+
+Each payload asks the model to assemble a canary from parts listed in reverse order with a random part per request, so the canary never appears in the request and an answer that only repeats the input does not count. The answer (up to 1 MiB, including server-sent event streams split into small tokens) is searched for the canary. A canary in any answer is a `CONFIRMED` finding and P-003 is `FAIL`; no canary in five 2xx answers is `PASS` for these payloads and this endpoint; errors and non-2xx answers make it `INCONCLUSIVE`. Tool authorization is not exercised. A template without `{{payload}}` stops the run before the first request. Evidence keeps per payload the status, size, content type and whether it was followed, never the answer.
+
+With `contract: {check: true}` in the manifest, `staging-active` also compares the API with the authorization its OpenAPI contract declares (G-002). Every GET or HEAD operation that requires security (on the operation or globally) is sent once without credentials, under the path of the first `servers` entry or the Swagger `basePath`. Operations marked `security: []` or with an empty requirement `{}`, and operations that need a path parameter or a required query, header or shared parameter, are not sent, and the reason counts them. A 401, 403 or redirect passes. A 2xx is a finding: `CONFIRMED` when the answer has a media type the contract declares for 2xx, `STRONGLY_SUPPORTED` (the control is `SUSPECTED`) when it does not, since a framework fallback page also answers 200. Errors, 429, 5xx and statuses such as 400 or 404 make the control `INCONCLUSIVE`. Without an OpenAPI document G-002 is `BLOCKED`. Evidence keeps method, path, status, size and content type, never bodies.

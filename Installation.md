@@ -9,7 +9,7 @@ PandaWard is one self-contained binary. Pick the way that fits you:
 | PandaWard in CI or before each commit | [[CI Integration]] |
 | To change PandaWard itself | [Build from source](#build-from-source) |
 
-The current version is **0.2.13**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pandaward/releases).
+The current version is **0.2.14**. All releases are on the [releases page](https://github.com/ratomirjovanovic/pandaward/releases).
 
 ## Claude Code plugin
 
@@ -103,7 +103,7 @@ Each release has binaries for Linux and macOS (amd64 and arm64) and Windows (amd
 ### Linux and macOS
 
 ```sh
-v=v0.2.13
+v=v0.2.14
 os=linux        # or darwin
 arch=amd64      # or arm64
 curl -fLO https://github.com/ratomirjovanovic/pandaward/releases/download/$v/pandaward-$os-$arch
@@ -117,7 +117,7 @@ pandaward version
 ### Windows (PowerShell)
 
 ```powershell
-$v = "v0.2.13"
+$v = "v0.2.14"
 Invoke-WebRequest https://github.com/ratomirjovanovic/pandaward/releases/download/$v/pandaward-windows-amd64.exe -OutFile pandaward.exe
 Invoke-WebRequest https://github.com/ratomirjovanovic/pandaward/releases/download/$v/SHA256SUMS -OutFile SHA256SUMS
 (Get-FileHash pandaward.exe).Hash.ToLower()
@@ -131,7 +131,7 @@ Checksums, signed build provenance and the SBOM can be verified as described in 
 
 ## go install
 
-With Go 1.26 or later:
+With Go 1.27 or later:
 
 ```sh
 go install github.com/ratomirjovanovic/pandaward/cmd/pandaward@latest
@@ -231,4 +231,4 @@ PandaWard works without any other tool. If gitleaks, semgrep, osv-scanner or tri
 
 - No runtime dependencies. git is optional and only used read-only to list tracked files and the current commit.
 - Claude Code for the plugin.
-- Go 1.26 or later only for `go install` or source builds.
+- Go 1.27 or later only for `go install` or source builds.
