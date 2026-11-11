@@ -56,6 +56,7 @@ Control titles are narrow on purpose: `PASS` means exactly what the title says a
 | `D-004` | D | static | No unsafe deserialization APIs on untrusted data | `code` | CWE-502 |
 | `D-005` | D | runtime | Injection probes executed against approved target | `web` |  |
 | `D-006` | D | external | Semgrep data-flow rules (SSRF, path traversal, template injection) and project rules report no findings | `code` |  |
+| `D-007` | D | static | No regular expressions with catastrophic backtracking (ReDoS) | `code` | CWE-1333 |
 | `E-001` | E | static | No high-confidence secret patterns in repository files | `any` | CWE-798 |
 | `E-002` | E | static | Environment and credential files are not tracked in git | `git` | CWE-538 |
 | `E-003` | E | static | TLS certificate verification is not disabled in code | `code` | CWE-295 |

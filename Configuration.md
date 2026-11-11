@@ -11,6 +11,7 @@ inventory:
   exclude: [node_modules, vendor, dist, build, .git, .next, target, .venv, .pandaward, .terraform]
   max_file_bytes: 2097152       # 2 MiB; larger files are listed as gaps
   max_files: 200000
+  include_ignored: false        # true scans directories git ignores and does not track
 scan:
   max_duration_minutes: 45
   adapter_timeout_seconds: 600
@@ -18,6 +19,7 @@ scan:
   allow_tool_network: false     # lets optional scanners fetch advisory data; never targets
   semgrep_config: ""            # local rules path, or a registry pack with allow_tool_network
   semgrep_include_tests: false  # true keeps results of non-bundled rules in test and fixture files
+  semgrep_engine: ""            # semgrep or opengrep; empty uses Semgrep, Opengrep as the fallback
   adapters: [builtin-inventory, builtin-secrets, builtin-code, builtin-cicd, builtin-infra,
              builtin-supply, builtin-mobile, apktool, mobsf, gitleaks, semgrep, osv-scanner, trivy]
   sarif_files: []               # extra SARIF files to import, relative to the project root
@@ -33,13 +35,15 @@ hooks:
   auto_retest: true             # Claude Code Stop hook retests files edited in a turn
 ```
 
-Unknown keys are rejected, so a misspelled setting fails loudly instead of being ignored. The list of excluded directories above is shortened; `pandaward init` writes the full default list. Entries with a `*` match directory names as a glob, such as `.next-*`. The `.pandaward` and `.pensec` state directories at the project root are always skipped, whatever the list says. The list applies to every adapter, not only the built-in checks: results that gitleaks, semgrep or another scanner reports in an excluded directory are dropped, and the adapter line says how many (from 0.2.7).
+Unknown keys are rejected, so a misspelled setting fails loudly instead of being ignored. The list of excluded directories above is shortened; `pandaward init` writes the full default list. Entries with a `*` match directory names as a glob, such as `.next-*`. The `.pandaward` and `.pensec` state directories at the project root are always skipped, whatever the list says. The list applies to every adapter, not only the built-in checks: results that gitleaks, semgrep or another scanner reports in an excluded directory are dropped, and the adapter line says how many (from 0.2.7). Directories of a git worktree of another checkout, such as `.claude/worktrees/*`, are skipped too. In a git repository, directories git ignores and does not track are skipped as well, and the inventory line names them; secrets gitleaks finds there stay listed as info. `inventory.include_ignored: true` scans them again, for example when you deploy from such a directory (from 0.2.15).
 
 `hooks.auto_retest` only affects the Claude Code plugin. With `false`, edited files are still marked stale, but nothing is retested until you or Claude run a retest. A missing `hooks` section means `true`. Older pandaward binaries reject the `hooks` key, so update the CLI together with the plugin.
 
 Removing an adapter from `scan.adapters` makes its controls `BLOCKED` with the reason "disabled in config".
 
 A local semgrep rule directory at `.pandaward/semgrep/` is picked up automatically, in addition to PandaWard's bundled offline rules.
+
+`scan.semgrep_engine` picks the engine that runs these rules: `semgrep` or `opengrep`. Left empty, Semgrep is used and [Opengrep](https://github.com/opengrep/opengrep) is the fallback when only it is installed. Opengrep runs with intra-file taint (`--taint-intrafile`). On Windows, install the Opengrep release binary as `opengrep.exe` on your PATH (from 0.2.15).
 
 SARIF 2.1.0 files in `.pandaward/sarif/*.sarif` and the paths in `scan.sarif_files` are imported on every scan. PandaWard never runs the tools that produced them. Imported results are hypotheses under control R-002, with snippets read and redacted from your files rather than taken from the SARIF.
 

@@ -16,6 +16,15 @@ A rule counts as `implemented_and_benchmarked` only with precision and recall of
 
 The corpus is PandaWard's own, so the numbers describe these cases, not real-world accuracy.
 
+## External benchmarks (from 0.2.15)
+
+Three tools in the repository measure PandaWard on public suites, with the built-in rules, the bundled rules on Semgrep and on Opengrep, and PandaWard as a whole:
+
+- `tools/owaspbench` on the OWASP Benchmark for Java and for Python (`--suite python`), with `--engine builtin,semgrep,opengrep`.
+- `tools/cvebench` on the OpenSSF CVE Benchmark: real CVEs in JavaScript and TypeScript projects, scored on the commit before and after each fix (detected, fix recognized, still flagged after the fix).
+
+The `benchmarks` workflow runs the OWASP suites on pull requests that touch rules or engines and the CVE benchmark weekly, and fails when a score drops below the baseline. Each release attaches `owasp-java.json`, `owasp-python.json` and `cve.json`. Latest results and history: [pandaward.dev/benchmarks](https://pandaward.dev/benchmarks); method and baselines: [`docs/BENCHMARKS.md`](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md).
+
 ## `pandaward selftest`
 
 Runs a hostile fixture repository through scan, reports, MCP and hooks and checks that repository text could not steer PandaWard:
