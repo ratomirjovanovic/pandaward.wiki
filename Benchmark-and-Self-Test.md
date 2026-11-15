@@ -20,22 +20,22 @@ The corpus is PandaWard's own, so the numbers describe these cases, not real-wor
 
 Three tools in the repository measure PandaWard on public suites, with the built-in rules, the bundled rules on Semgrep and on Opengrep, and PandaWard as a whole:
 
-- `tools/owaspbench` on the OWASP Benchmark for Java and for Python (`--suite python`), with `--engine builtin,semgrep,opengrep`, plus `pandaward`: the built-in rules and the engine a scan picks (Opengrep when installed).
+- `tools/owaspbench` on the OWASP Benchmark for Java and for Python (`--suite python`), with `--engine builtin,semgrep,opengrep,taint`, plus `pandaward`: the built-in rules, the [[Taint Engine]] and the engine a scan picks (Opengrep when installed).
 - `tools/cvebench` on the OpenSSF CVE Benchmark: real CVEs in JavaScript and TypeScript projects, scored on the commit before and after each fix (detected, fix recognized, still flagged after the fix). `--engine taint` measures the built-in [[Taint Engine]].
 
 The `benchmarks` workflow runs the OWASP suites on pull requests that touch rules or engines and the CVE benchmark weekly, and fails when a score drops below the baseline. Each release attaches `owasp-java.json`, `owasp-python.json` and `cve.json`. Latest results and history: [pandaward.dev/benchmarks](https://pandaward.dev/benchmarks); method and baselines: [`docs/BENCHMARKS.md`](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md).
 
 ### Current numbers (main, 2026-11-15)
 
-Measured on main at `6c3989c` ([run 43688116462](https://github.com/ratomirjovanovic/pandaward/actions/runs/43688116462)); these are in the next release after 0.2.15.
+Measured on main at `6c3989c` ([run 43688116462](https://github.com/ratomirjovanovic/pandaward/actions/runs/43688116462)), Python at `8b65287` ([run 43708542838](https://github.com/ratomirjovanovic/pandaward/actions/runs/43708542838)); these are in the next release after 0.2.15.
 
 | Suite | PandaWard | Built-in rules | Taint engine | Semgrep 1.182.0 | Opengrep 1.33.1 |
 |---|---|---|---|---|---|
 | OpenSSF CVE Benchmark (219 CVEs, detected / fixes recognized) | 124 / 86 | 45 / 28 | 73 / 49 | 88 / 54 | 87 / 53 |
 | OWASP Benchmark for Java (average Youden score) | 0.818 | 0.000 | - | 0.528 | 0.818 |
-| OWASP Benchmark for Python | 0.637 | 0.026 | - | 0.540 | 0.637 |
+| OWASP Benchmark for Python | 0.893 | 0.026 | 0.778 | 0.540 | 0.637 |
 
-PandaWard counts what a scan reports: built-in rules, taint engine and the bundled rules on Opengrep. The built-in rules score near 0 on Java and Python because the taint engine covers only JavaScript and TypeScript so far; install Opengrep for those languages. Per-category numbers and where PandaWard is still weak: [`docs/BENCHMARKS.md`](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md).
+PandaWard counts what a scan reports: built-in rules, taint engine and the bundled rules on Opengrep. The built-in rules score near 0 on Java and Python because they are single-line patterns; the [[Taint Engine]] covers JavaScript, TypeScript and Python, so for Java install Opengrep. Per-category numbers and where PandaWard is still weak: [`docs/BENCHMARKS.md`](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md).
 
 ## `pandaward selftest`
 

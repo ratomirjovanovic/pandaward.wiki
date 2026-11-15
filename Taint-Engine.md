@@ -2,9 +2,9 @@
 
 > On `main`, in the next release after 0.2.15. Released binaries up to 0.2.15 do not have it.
 
-PandaWard has its own taint engine for JavaScript and TypeScript, written in Go with its own parser. It needs no other tool and sends nothing anywhere. It runs as the adapter `builtin-taint` and is on by default; `scan.taint_engine: false` in [[Configuration]] turns it off.
+PandaWard has its own taint engine for JavaScript, TypeScript and Python, written in Go with its own parsers. It needs no other tool and sends nothing anywhere. It runs as the adapter `builtin-taint` and is on by default; `scan.taint_engine: false` in [[Configuration]] turns it off.
 
-## What it follows
+## What it follows in JavaScript and TypeScript
 
 It follows data from a **source** to a **sink** and reports the path, step by step, in each finding.
 
@@ -14,7 +14,20 @@ It follows data from a **source** to a **sink** and reports the path, step by st
 
 Data is followed through variables, object fields, arrays (`push`, `join`), template strings, branches and loops, callbacks, calls between the functions of a file (each function gets a summary of which parameters reach which sinks and what it returns) and imports between the files of a project, including tsconfig path aliases. A function from another module that the engine cannot see counts as returning a value the code chose for redirects and requests (`localized(path)`), except decoders and query string parsers such as `decodeURIComponent` and `querystring.parse`, which return the attacker's text.
 
-## Shapes without a source
+## Python
+
+Python files are parsed by PandaWard's own Python 3.12 and 3.13 parser and lowered to a language-independent intermediate representation: each function becomes a control flow graph, and `and`, `or` and `not` become branches. The analysis runs to a fixpoint over each function, so loops are exact, not unrolled.
+
+- **Sources**: Flask and Quart request attributes (`request.args`, `form`, `cookies`, `headers`, `data`, `json`, `files`, `query_string`, ...), Django and Django REST framework request parameters (`request.GET`, `POST`, `COOKIES`, `META`, `body`, `query_params`), `input()`, and the parameters of route handlers (`@app.route`, `@app.get`, ...), except those typed `<int:id>` or annotated `int`.
+- **Sinks**: shell commands (`os.system`, `subprocess` with `shell=True` or `["sh", "-c", cmd]`), `eval`, `exec` and `compile`, deserialization (`pickle`, `yaml.load` without a safe loader, `marshal`), file paths (`open`, `os` and `shutil` functions, `pathlib.Path` methods), SQL text (`execute`, `sqlalchemy.text`, Django `raw`), LDAP filters, XPath queries, XML parsed with external entities turned on, redirects, the session, and HTML a Flask view returns or `render_template_string` renders.
+- **Values it tracks**: constants (`7 * 18 + num > 200`, `"ABC"[1]`, `match` on a constant), dict keys, list positions through `append`, `insert` and `pop`, `ConfigParser` sections and keys, imports and the classes of objects.
+- **Guards**: `'..' in x`, a resolved path checked with `startswith`, a value checked to be one quoted string literal before `eval`, `urlparse(x).netloc` in an allowlist, `x.replace("'", ...)`, `x.isalnum()` and similar checks, and `x in [constants]`.
+- **Calls**: a call of a function, class or method of the project, in the same file or another module, is analyzed with the actual arguments. So a request a wrapper class keeps in `self`, a helper that escapes by an allowlist of characters and a sink a helper reaches with what its caller passes are followed; the finding names the steps in each file. A lookup such as `Model.query.filter_by(id=x).first()` returns the database's data, not the key.
+- **Text only**: a redirect, a session entry or a returned page counts only when the input reaches it as text, not as an object a helper the engine cannot see built from it (`redirect(url_for(..., next=x))`, `make_json_response(...)`).
+
+Sources, sinks, sanitizers and guards are data in [`rules/taint/python.yaml`](https://github.com/ratomirjovanovic/pandaward/blob/main/rules/taint/python.yaml). Test files are not analyzed on their own.
+
+## Shapes without a source (JavaScript)
 
 Some weaknesses are found by their shape, since the input comes from whatever a caller passes:
 
@@ -28,4 +41,4 @@ The project's inventory, with the default excludes. Node.js scripts directly in 
 
 ## How good it is
 
-Measured on every change on the OpenSSF CVE Benchmark (real CVEs in JavaScript and TypeScript projects); see [[Benchmark and Self-Test]] and [pandaward.dev/benchmarks](https://pandaward.dev/benchmarks/). Each false positive found on real code becomes a test case. It does not cover Java or Python yet; for those, the bundled Semgrep rules run on Opengrep or Semgrep (see [[Optional Scanners]]).
+Measured on every change on the OpenSSF CVE Benchmark (real CVEs in JavaScript and TypeScript projects) and on the OWASP Benchmark for Python, where it scores 0.778 alone, with no other analyzer installed, and +1.000 in nine of eleven injection categories; see [[Benchmark and Self-Test]] and [pandaward.dev/benchmarks](https://pandaward.dev/benchmarks/). On pgAdmin 4 it reports 17 flows, among them the `eval` fixed as CVE-2025-2945. Each false positive found on real code becomes a test case. It does not cover Java yet; for Java, the bundled Semgrep rules run on Opengrep or Semgrep (see [[Optional Scanners]]).

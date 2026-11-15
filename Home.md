@@ -28,7 +28,7 @@ PandaWard is a local, evidence-based application security assessment engine. It 
 
 - [[Control Catalog]]: every control, domain A to R
 - [[Cross-Domain Edges]]: AB1, CG1, FG1 and the rest
-- [[Taint Engine]]: the built-in JavaScript and TypeScript taint engine (on main)
+- [[Taint Engine]]: the built-in taint engine for JavaScript, TypeScript and Python (on main)
 - [[Optional Scanners]]: gitleaks, Opengrep or Semgrep, osv-scanner, trivy
 - [[Architecture]]
 - [[Writing a Check]]
