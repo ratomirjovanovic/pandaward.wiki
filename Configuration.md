@@ -20,7 +20,7 @@ scan:
   semgrep_config: ""            # local rules path, or a registry pack with allow_tool_network
   semgrep_include_tests: false  # true keeps results of non-bundled rules in test and fixture files
   semgrep_engine: ""            # semgrep or opengrep; empty uses Opengrep, Semgrep as the fallback (on main)
-  taint_engine: true            # the built-in taint engine for JavaScript, TypeScript and Python (on main)
+  taint_engine: true            # the built-in taint engine for JavaScript, TypeScript, Python and Java (on main)
   adapters: [builtin-inventory, builtin-secrets, builtin-code, builtin-taint, builtin-cicd, builtin-infra,
              builtin-supply, builtin-mobile, apktool, mobsf, gitleaks, semgrep, osv-scanner, trivy]
   sarif_files: []               # extra SARIF files to import, relative to the project root
@@ -46,7 +46,7 @@ A local semgrep rule directory at `.pandaward/semgrep/` is picked up automatical
 
 `scan.semgrep_engine` picks the engine that runs these rules: `semgrep` or `opengrep`. Left empty, [Opengrep](https://github.com/opengrep/opengrep) is used when it is installed and Semgrep otherwise (on main; 0.2.15 prefers Semgrep). Opengrep runs with intra-file taint (`--taint-intrafile`), which Semgrep CE does not have; with the same bundled rules it scores 0.72 against 0.47 on the OWASP Benchmark for Java. On Windows, install the Opengrep release binary as `opengrep.exe` on your PATH (from 0.2.15).
 
-`scan.taint_engine` runs the built-in [[Taint Engine]] for JavaScript, TypeScript and Python (on main, default `true`).
+`scan.taint_engine` runs the built-in [[Taint Engine]] for JavaScript, TypeScript, Python and Java (on main, default `true`).
 
 The default `inventory.exclude` lists `bin` for .NET and Go build output; Node.js scripts directly in a `bin` directory next to a `package.json` are still read (on main).
 

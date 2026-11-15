@@ -2,7 +2,7 @@
 
 > On `main`, in the next release after 0.2.15. Released binaries up to 0.2.15 do not have it.
 
-PandaWard has its own taint engine for JavaScript, TypeScript and Python, written in Go with its own parsers. It needs no other tool and sends nothing anywhere. It runs as the adapter `builtin-taint` and is on by default; `scan.taint_engine: false` in [[Configuration]] turns it off.
+PandaWard has its own taint engine for JavaScript, TypeScript, Python and Java, written in Go with its own parsers. It needs no other tool and sends nothing anywhere. It runs as the adapter `builtin-taint` and is on by default; `scan.taint_engine: false` in [[Configuration]] turns it off.
 
 ## What it follows in JavaScript and TypeScript
 
@@ -30,6 +30,17 @@ Python files are parsed by PandaWard's own Python 3.12 and 3.13 parser and lower
 
 Sources, sinks, sanitizers and guards are data in [`rules/taint/python.yaml`](https://github.com/ratomirjovanovic/pandaward/blob/main/rules/taint/python.yaml). Test files are not analyzed on their own. In the Python files it analyzes, the engine replaces the bundled Semgrep rules for the same weaknesses (listed under `supersedes`), which on real code mostly added false positives; the TLS verification and template injection rules stay. Deserialization (`pickle`, `yaml.load`) is reported for any input the engine cannot show to come from constants: request data with its flow, anything else as a hypothesis.
 
+## Java
+
+Java files are parsed by PandaWard's own Java 21 parser and lowered to the same intermediate representation as Python. Each class is analyzed as a module named after it, declared types give values their classes (through imports, star imports and the file's package), and calls of the project's methods, constructors and inner classes are followed with their arguments.
+
+- **Sources**: servlet request parameters, headers, cookies, the query string and the body; Spring MVC and JAX-RS parameters (`@RequestParam`, `@PathVariable`, `@RequestHeader`, `@QueryParam`, ...), except numbers.
+- **Sinks**: SQL (JDBC `Statement` and `prepareStatement` with built text, Spring `JdbcTemplate`, JPA, Hibernate), OS commands (`Runtime.exec`, `ProcessBuilder`), file paths (`File`, streams, `java.nio.file`), LDAP and XPath queries, the session, and the HTTP response's writer and stream (a `PrintWriter` to a file is not the page).
+- **Weak cryptography**: MD5 and SHA-1 digests and DES, 3DES, RC2, RC4, Blowfish or ECB ciphers, also when the algorithm name comes from the project's `.properties` files; `java.util.Random` values stored in a cookie or the session under a name for a secret; `setSecure(false)`.
+- **Values it tracks**: lists, maps and `StringBuilder`, constant arithmetic and string methods (`"ABC".charAt(1)` decides a `switch`), and the classes methods return.
+
+Sources, sinks and sanitizers (ESAPI, commons-lang, Spring `HtmlUtils`, the OWASP Encoder) are data in [`rules/taint/java.yaml`](https://github.com/ratomirjovanovic/pandaward/blob/main/rules/taint/java.yaml). In Java files the engine replaces the bundled Semgrep rules for those weaknesses; the SSRF and deserialization rules stay.
+
 ## Shapes without a source (JavaScript)
 
 Some weaknesses are found by their shape, since the input comes from whatever a caller passes:
@@ -44,4 +55,4 @@ The project's inventory, with the default excludes. Node.js scripts directly in 
 
 ## How good it is
 
-Measured on every change on the OpenSSF CVE Benchmark (real CVEs in JavaScript and TypeScript projects) and on the OWASP Benchmark for Python, where it scores 1.000 alone, with no other analyzer installed, in every one of the fourteen categories; see [[Benchmark and Self-Test]] and [pandaward.dev/benchmarks](https://pandaward.dev/benchmarks/). On pgAdmin 4 it reports 17 flows, among them the `eval` fixed as CVE-2025-2945. Each false positive found on real code becomes a test case. It does not cover Java yet; for Java, the bundled Semgrep rules run on Opengrep or Semgrep (see [[Optional Scanners]]).
+Measured on every change on the OpenSSF CVE Benchmark (real CVEs in JavaScript and TypeScript projects) and on the OWASP Benchmarks for Python and Java, where it scores 1.000 alone, with no other analyzer installed, in every category of both; see [[Benchmark and Self-Test]] and [pandaward.dev/benchmarks](https://pandaward.dev/benchmarks/). On pgAdmin 4 it reports 17 flows, among them the `eval` fixed as CVE-2025-2945. Each false positive found on real code becomes a test case. On Java code it was checked on Spring PetClinic (no finding), the Adyen Java SDK (none) and WebGoat, where its 19 findings are the application's intentionally vulnerable lessons.

@@ -27,15 +27,15 @@ The `benchmarks` workflow runs the OWASP suites on pull requests that touch rule
 
 ### Current numbers (main, 2026-11-15)
 
-Measured on main at `6c3989c` ([run 43688116462](https://github.com/ratomirjovanovic/pandaward/actions/runs/43688116462)), Python at `8521587` ([run 43723018182](https://github.com/ratomirjovanovic/pandaward/actions/runs/43723018182)); these are in the next release after 0.2.15.
+Measured on main at `6c3989c` ([run 43688116462](https://github.com/ratomirjovanovic/pandaward/actions/runs/43688116462)), Python at `8521587` ([run 43723018182](https://github.com/ratomirjovanovic/pandaward/actions/runs/43723018182)), Java at `368ef4e` ([run 43728451715](https://github.com/ratomirjovanovic/pandaward/actions/runs/43728451715)); these are in the next release after 0.2.15.
 
-| Suite | PandaWard | Built-in rules | Taint engine | Semgrep 1.182.0 | Opengrep 1.33.1 |
+| Suite | PandaWard | Built-in heuristics | Taint engine | Semgrep 1.182.0 | Opengrep 1.33.1 |
 |---|---|---|---|---|---|
 | OpenSSF CVE Benchmark (219 CVEs, detected / fixes recognized) | 124 / 86 | 45 / 28 | 73 / 49 | 88 / 54 | 87 / 53 |
-| OWASP Benchmark for Java (average Youden score) | 0.818 | 0.000 | - | 0.528 | 0.818 |
+| OWASP Benchmark for Java (average Youden score) | 1.000 | 0.000 | 1.000 | 0.528 | 0.818 |
 | OWASP Benchmark for Python | 1.000 | 0.026 | 1.000 | 0.540 | 0.637 |
 
-PandaWard counts what a scan reports: built-in rules, taint engine and the bundled rules on Opengrep. The built-in rules score near 0 on Java and Python because they are single-line patterns; the [[Taint Engine]] covers JavaScript, TypeScript and Python, so for Java install Opengrep. Per-category numbers and where PandaWard is still weak: [`docs/BENCHMARKS.md`](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md).
+PandaWard counts what a scan reports: built-in heuristics, the taint engine and the bundled rules on Opengrep. The built-in heuristics score near 0 on Java and Python because they are single-line patterns that cannot tell a vulnerable case from its safe twin; the [[Taint Engine]], also built in, reaches 1.000 on both without Opengrep or Semgrep. Per-category numbers and where PandaWard is still weak: [`docs/BENCHMARKS.md`](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md).
 
 ## `pandaward selftest`
 
