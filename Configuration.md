@@ -19,8 +19,9 @@ scan:
   allow_tool_network: false     # lets optional scanners fetch advisory data; never targets
   semgrep_config: ""            # local rules path, or a registry pack with allow_tool_network
   semgrep_include_tests: false  # true keeps results of non-bundled rules in test and fixture files
-  semgrep_engine: ""            # semgrep or opengrep; empty uses Semgrep, Opengrep as the fallback
-  adapters: [builtin-inventory, builtin-secrets, builtin-code, builtin-cicd, builtin-infra,
+  semgrep_engine: ""            # semgrep or opengrep; empty uses Opengrep, Semgrep as the fallback (on main)
+  taint_engine: true            # the built-in JavaScript and TypeScript taint engine (on main)
+  adapters: [builtin-inventory, builtin-secrets, builtin-code, builtin-taint, builtin-cicd, builtin-infra,
              builtin-supply, builtin-mobile, apktool, mobsf, gitleaks, semgrep, osv-scanner, trivy]
   sarif_files: []               # extra SARIF files to import, relative to the project root
   mobsf_url: ""                 # MobSF on this machine, e.g. http://127.0.0.1:8000; key in MOBSF_API_KEY
@@ -43,7 +44,11 @@ Removing an adapter from `scan.adapters` makes its controls `BLOCKED` with the r
 
 A local semgrep rule directory at `.pandaward/semgrep/` is picked up automatically, in addition to PandaWard's bundled offline rules.
 
-`scan.semgrep_engine` picks the engine that runs these rules: `semgrep` or `opengrep`. Left empty, Semgrep is used and [Opengrep](https://github.com/opengrep/opengrep) is the fallback when only it is installed. Opengrep runs with intra-file taint (`--taint-intrafile`). On Windows, install the Opengrep release binary as `opengrep.exe` on your PATH (from 0.2.15).
+`scan.semgrep_engine` picks the engine that runs these rules: `semgrep` or `opengrep`. Left empty, [Opengrep](https://github.com/opengrep/opengrep) is used when it is installed and Semgrep otherwise (on main; 0.2.15 prefers Semgrep). Opengrep runs with intra-file taint (`--taint-intrafile`), which Semgrep CE does not have; with the same bundled rules it scores 0.72 against 0.47 on the OWASP Benchmark for Java. On Windows, install the Opengrep release binary as `opengrep.exe` on your PATH (from 0.2.15).
+
+`scan.taint_engine` runs the built-in [[Taint Engine]] for JavaScript and TypeScript (on main, default `true`).
+
+The default `inventory.exclude` lists `bin` for .NET and Go build output; Node.js scripts directly in a `bin` directory next to a `package.json` are still read (on main).
 
 SARIF 2.1.0 files in `.pandaward/sarif/*.sarif` and the paths in `scan.sarif_files` are imported on every scan. PandaWard never runs the tools that produced them. Imported results are hypotheses under control R-002, with snippets read and redacted from your files rather than taken from the SARIF.
 
