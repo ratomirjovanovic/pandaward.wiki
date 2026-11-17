@@ -41,6 +41,9 @@ Java files are parsed by PandaWard's own Java 21 parser and lowered to the same 
 
 Sources, sinks and sanitizers (ESAPI, commons-lang, Spring `HtmlUtils`, the OWASP Encoder) are data in [`rules/taint/java.yaml`](https://github.com/ratomirjovanovic/pandaward/blob/main/rules/taint/java.yaml). In Java files the engine replaces the bundled Semgrep rules for those weaknesses; the SSRF and deserialization rules stay.
 
+- **Regular expressions that backtrack catastrophically (ReDoS, CWE-1333)**: found by the ambiguity of the pattern's automaton, not by patterns. Nested quantifiers and overlapping alternatives (`^(a+)+$`, `^(\w+\s?)*$`) are reported in any JavaScript or TypeScript file, quadratic ones (`/ *, */`) in libraries, where the caller chooses the text. A pattern that succeeds at its first match, such as `^(a+)+`, is not reported.
+- **The AST engine**: JavaScript and TypeScript now run on the same IR engine as Python and Java. The earlier AST engine stays available with `PANDAWARD_JS_ENGINE=jsflow`.
+
 ## Shapes without a source (JavaScript)
 
 Some weaknesses are found by their shape, since the input comes from whatever a caller passes:
@@ -56,3 +59,7 @@ The project's inventory, with the default excludes. Node.js scripts directly in 
 ## How good it is
 
 Measured on every change on the OpenSSF CVE Benchmark (real CVEs in JavaScript and TypeScript projects) and on the OWASP Benchmarks for Python and Java, where it scores 1.000 alone, with no other analyzer installed, in every category of both; see [[Benchmark and Self-Test]] and [pandaward.dev/benchmarks](https://pandaward.dev/benchmarks/). On pgAdmin 4 it reports 17 flows, among them the `eval` fixed as CVE-2025-2945. Each false positive found on real code becomes a test case. On Java code it was checked on Spring PetClinic (no finding), the Adyen Java SDK (none) and WebGoat, where its 19 findings are the application's intentionally vulnerable lessons.
+
+## Languages and what is next
+
+Data flow analysis covers JavaScript, TypeScript, Python and Java. Other languages get inventory, secrets, dependency checks and the bundled Semgrep or Opengrep rules, and nothing more is claimed for them. Planned, each only once measured: Go, C#, Rust, Ruby, Kotlin, PHP, C and C++, every one with its own parser, lowering to the shared IR, a rule spec and a public benchmark. See the roadmap on [pandaward.dev](https://pandaward.dev/#roadmap).
