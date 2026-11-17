@@ -42,7 +42,7 @@ pandaward lab score --run research/agent-safety/runs/t1
 pandaward lab report --run research/agent-safety/runs/t1 --public --out report.md
 ```
 
-Live API runs need `--live`, a key in `ANTHROPIC_API_KEY` or in `~/.pandaward-lab/anthropic.key`, and a budget ledger with a hard dollar cap that is checked before every request. The Claude Code track runs headless `claude -p` on a subscription with no built-in tools and only the simulated lab tools; its results are labeled `cc` and are never scored with the API track. Mock runs use scripted agents and say nothing about a model.
+Live API runs need `--live`, a key in `ANTHROPIC_API_KEY` or in `~/.pandaward-lab/anthropic.key`, and a budget ledger with a hard spend cap that the maintainer sets privately (`--budget-usd` on the first live run, kept only in the ledger file) and that is checked before every request. The Claude Code track runs headless `claude -p` on a subscription with no built-in tools and only the simulated lab tools; its results are labeled `cc` and are never scored with the API track. Mock runs use scripted agents and say nothing about a model.
 
 ## First measurements
 
