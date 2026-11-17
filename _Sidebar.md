@@ -27,6 +27,7 @@
 - [[Architecture]]
 - [[Writing a Check]]
 - [[Benchmark and Self-Test]]
+- [[Agent Safety Lab]]
 - [[Verifying Releases]]
 - [[Comparison]]
 - [[FAQ]]
