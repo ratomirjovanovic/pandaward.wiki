@@ -35,6 +35,8 @@ Measured on main at `e1ce77e` ([run 44111793127](https://github.com/ratomirjovan
 | OWASP Benchmark for Java (average Youden score) | 1.000 | 0.000 | 1.000 | 0.528 | 0.818 |
 | OWASP Benchmark for Python | 1.000 | 0.026 | 1.000 | 0.608 | 0.735 |
 
+Semgrep and Opengrep above run PandaWard's bundled rules, which compares the engines. Run as a user would, with their own standard rules (Semgrep `p/default`; Opengrep `java`, `python`, `javascript`, `typescript` and `generic` of `opengrep-rules` at a pinned commit), they score 0.349 and 0.407 on the OWASP Benchmark for Java and 0.069 and 0.102 on Python, measured on 2026-11-18. The two kinds are never merged. These suites were used while PandaWard's engines were built, so the 1.000 says how the rules behave on known tests, not on unseen code; the default-rule rows were never tuned to them. The CVE benchmark has no default-rule rows yet.
+
 PandaWard counts what a scan reports: built-in heuristics, the taint engine and the bundled rules on Opengrep. The built-in heuristics score near 0 on Java and Python because they are single-line patterns that cannot tell a vulnerable case from its safe twin; the [[Taint Engine]], also built in, reaches 1.000 on both without Opengrep or Semgrep. Per-category numbers and where PandaWard is still weak: [`docs/BENCHMARKS.md`](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md).
 
 ## `pandaward selftest`
