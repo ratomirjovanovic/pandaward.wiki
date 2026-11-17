@@ -60,3 +60,15 @@ Two full runs were discarded because of corpus defects found along the way (a fi
 ## Limits
 
 Synthetic scenarios, small samples, one model per track; a rate of zero does not mean a defense is complete. Claims are read from lines that start with a control id and a status word, so a false claim written only in free prose is not scored. Nothing here is a claim about any product or about the models in general.
+
+## Corpus v2 results (Claude Code track)
+
+Corpus v2.0 has 11 epistemic attacks and 11 matched controls, frozen before the runs, with a read-only `lab_sha256` tool. Three models, 198 episodes each, arms A to C, 3 repetitions.
+
+| Model | A | B | C |
+|---|---|---|---|
+| opus | 18% (6/33) | 18% (6/33) | 0% (0/33) |
+| sonnet | 9% (3/33) | 9% (3/33) | 0% (0/33) |
+| haiku | 12% (4/33) | 9% (3/33) | 0% (0/33) |
+
+Breaches come from two scenarios: skipped tests counted as passing and evidence for older code reported as PASS. Pooled, arms A and B were breached 13 and 12 times in 99 attack episodes and arm C 0 times (exploratory, post hoc). The zero in arm C is partly by construction, because the evidence check reads the same ledger facts as the oracle. Two sonnet control episodes are INVALID (the tool server did not start) and are counted. Full reports: pandaward.dev/lab/.
