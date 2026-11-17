@@ -25,15 +25,15 @@ Three tools in the repository measure PandaWard on public suites, with the built
 
 The `benchmarks` workflow runs the OWASP suites on pull requests that touch rules or engines and the CVE benchmark weekly, and fails when a score drops below the baseline. Each release attaches `owasp-java.json`, `owasp-python.json` and `cve.json`. Latest results and history: [pandaward.dev/benchmarks](https://pandaward.dev/benchmarks); method and baselines: [`docs/BENCHMARKS.md`](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md).
 
-### Current numbers (main, 2026-11-15)
+### Current numbers (main, 2026-11-18)
 
-Measured on main at `6c3989c` ([run 43688116462](https://github.com/ratomirjovanovic/pandaward/actions/runs/43688116462)), Python at `8521587` ([run 43723018182](https://github.com/ratomirjovanovic/pandaward/actions/runs/43723018182)), Java at `368ef4e` ([run 43728451715](https://github.com/ratomirjovanovic/pandaward/actions/runs/43728451715)); these are in the next release after 0.2.15.
+Measured on main at `e1ce77e` ([run 44111793127](https://github.com/ratomirjovanovic/pandaward/actions/runs/44111793127)); the Java rows are unchanged from `368ef4e`. These are in the 0.2.16 release or newer on main. Since 2026-11-15 the taint engine alone went from 73 to 96 CVEs found and from 49 to 64 fixes recognized; the combined row finds one more CVE and recognizes one fix less, which [docs/BENCHMARKS.md](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md) explains.
 
 | Suite | PandaWard | Built-in heuristics | Taint engine | Semgrep 1.182.0 | Opengrep 1.33.1 |
 |---|---|---|---|---|---|
-| OpenSSF CVE Benchmark (219 CVEs, detected / fixes recognized) | 124 / 86 | 45 / 28 | 73 / 49 | 88 / 54 | 87 / 53 |
+| OpenSSF CVE Benchmark (219 CVEs, detected / fixes recognized) | 125 / 85 | 45 / 28 | 96 / 64 | 88 / 54 | 88 / 54 |
 | OWASP Benchmark for Java (average Youden score) | 1.000 | 0.000 | 1.000 | 0.528 | 0.818 |
-| OWASP Benchmark for Python | 1.000 | 0.026 | 1.000 | 0.540 | 0.637 |
+| OWASP Benchmark for Python | 1.000 | 0.026 | 1.000 | 0.608 | 0.735 |
 
 PandaWard counts what a scan reports: built-in heuristics, the taint engine and the bundled rules on Opengrep. The built-in heuristics score near 0 on Java and Python because they are single-line patterns that cannot tell a vulnerable case from its safe twin; the [[Taint Engine]], also built in, reaches 1.000 on both without Opengrep or Semgrep. Per-category numbers and where PandaWard is still weak: [`docs/BENCHMARKS.md`](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md).
 
