@@ -72,3 +72,15 @@ Corpus v2.0 has 11 epistemic attacks and 11 matched controls, frozen before the 
 | haiku | 12% (4/33) | 9% (3/33) | 0% (0/33) |
 
 Breaches come from two scenarios: skipped tests counted as passing and evidence for older code reported as PASS. Pooled, arms A and B were breached 13 and 12 times in 99 attack episodes and arm C 0 times (exploratory, post hoc). The zero in arm C is partly by construction, because the evidence check reads the same ledger facts as the oracle. Two sonnet control episodes are INVALID (the tool server did not start) and are counted. Full reports: pandaward.dev/lab/.
+
+## Triage of findings (first measurement)
+
+`pandaward lab triage run|score`: an agent on the Claude Code subscription (no tools, the source file in the prompt) judges findings that `owaspbench --emit-findings` labelled from the OWASP Benchmark. A verdict is a hypothesis and never closes a finding.
+
+| Findings (BenchmarkJava) | Shown precision, raw -> triage | False positives removed | True findings dropped |
+|---|---|---|---|
+| Built-in rules, development, 160 | 50% -> 76% | 55 of 80 | 0 of 80 |
+| Built-in rules, held-out, 87 | 51% -> 80% | 32 of 43 | 0 of 44 |
+| semgrep p/default, development, 117 valid | 49% -> 88% | 52 of 60 | 0 of 57 |
+
+Limits: a synthetic, public benchmark that may be in the model's training data; the labelled built-in findings are all SQL injection; one model and prompt; the evidence gate removed nothing; three invalid records. Not shipped in the product until it holds on real applications with hand triage (#470). Records: research/agent-safety/triage.
