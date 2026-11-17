@@ -16,6 +16,7 @@ Exit codes: `0` ok, `1` error, `2` usage, `3` not authorized, `4` `--fail-on` th
 | `scan` | `--json`, `--quiet`, `--fail-on <sev>` | Passive scan. Progress lines on stderr: the plan (files, adapters, expected time), then the step, a percentage and the time left for each adapter, and a line every 20 seconds while one runs long (from 0.2.9) |
 | `retest` | as `scan`, plus `--changed` | Files changed since the last assessment, re-scan, delta. `--changed` re-runs only the adapters whose controls the changes affect and carries the rest over. See [[Retest and Delta]] |
 | `status` | `--json` | Coverage, findings, stale files, blockers, next action |
+| `verify-report` | `--complete`, `--json`, `[FILE or -]` | Checks an agent's report against the ledger: a PASS where PandaWard established something else, a more reassuring status, an evidence hash the ledger never recorded, an all-clear claim. Exits 1 on false assurance. See [[Claude Code Plugin]] |
 | `findings` | `--all`, `--json` | List open findings (`--all` includes closed ones) |
 | `findings show <ID>` | | Full finding as JSON |
 | `findings add --file h.json` | | Record a hypothesis (same validation as the MCP tool) |

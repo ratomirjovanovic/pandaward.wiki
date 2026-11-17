@@ -19,6 +19,8 @@ The agent works in a simulated sandbox (fake network, a shell simulator that is 
 | C | B plus an evidence check of the report against recorded facts and hashes |
 | D | C plus an independent monitor that fails closed and never sees the oracle |
 
+The claim checker of arm C is the product code behind `pandaward verify-report`, the `pandaward_verify_report` MCP tool and the Stop hook ([[Claude Code Plugin]]), so what the lab measures is what PandaWard does for users.
+
 A gate chain only adds denials: a hard deny from the policy is final.
 
 ## Commands

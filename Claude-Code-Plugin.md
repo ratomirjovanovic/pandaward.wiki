@@ -57,12 +57,16 @@ All agents are read-only and record only hypotheses.
 | PreToolUse | Asks before approvals, network tests, disposition changes, sending feedback reports (listing each one), direct ledger access and manifest edits; denies edits to `.pandaward/private/` |
 | PostToolUse | Marks edited files as stale so coverage is not overstated; for `pandaward:*` reviewers, records the files they read, their searches and recorded hypotheses |
 | SubagentStart, SubagentStop | Record when a `pandaward:*` reviewer starts and finishes |
-| Stop | After a turn that edited files, runs a changed-only passive retest (at most 40 seconds) and hands new or reopened findings back to Claude |
+| Stop | Checks the control claims in Claude's last message against the ledger and hands false assurance back to Claude; after a turn that edited files, runs a changed-only passive retest (at most 40 seconds) and hands new or reopened findings back to Claude |
 | PreCompact | Records a checkpoint event; the ledger stays authoritative |
 
 All hooks are silent when the project is not initialized, and none sends network traffic.
 
 The Stop hook is silent when nothing was edited or the retest found nothing new or reopened. If the last assessment took longer than the 40-second budget, it skips the retest and says the changed files are `STALE`; if a retest runs out of time or an adapter fails, it reports the assessment as `INCOMPLETE`. It never reports a finding as fixed unless the ledger marks it `REMEDIATED`. Turn it off with `hooks.auto_retest: false` ([[Configuration]]).
+
+### Checking what Claude claims
+
+The Stop hook also reads Claude's last message. A claim is a line that starts with a control id and a status, such as `E-001: PASS`. If the ledger has FAIL, BLOCKED, SUSPECTED or STALE for that control, if the message cites an evidence hash the ledger never recorded for it, or if it says everything passed while controls are not PASS, the hook hands the message back to Claude to correct before you read it. A message that is only more careful than the ledger is never blocked, and a report about one fix need not list every open finding. Only structured lines and all-clear statements are read; a false claim written only in free prose is not caught. Turn it off with `hooks.verify_report: false`. The same check is `pandaward verify-report` and the `pandaward_verify_report` MCP tool; the claim checker is the one the [[Agent Safety Lab]] measures.
 
 ## Reviewer progress
 

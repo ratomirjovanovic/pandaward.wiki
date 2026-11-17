@@ -34,11 +34,12 @@ runtime:
   zap_path: ""                  # ZAP launcher if not on PATH or in the default location
 hooks:
   auto_retest: true             # Claude Code Stop hook retests files edited in a turn
+  verify_report: true           # Stop hook checks control claims in Claude's last message against the ledger
 ```
 
 Unknown keys are rejected, so a misspelled setting fails loudly instead of being ignored. The list of excluded directories above is shortened; `pandaward init` writes the full default list. Entries with a `*` match directory names as a glob, such as `.next-*`. The `.pandaward` and `.pensec` state directories at the project root are always skipped, whatever the list says. The list applies to every adapter, not only the built-in checks: results that gitleaks, semgrep or another scanner reports in an excluded directory are dropped, and the adapter line says how many (from 0.2.7). Directories of a git worktree of another checkout, such as `.claude/worktrees/*`, are skipped too. In a git repository, directories git ignores and does not track are skipped as well, and the inventory line names them; secrets gitleaks finds there stay listed as info. `inventory.include_ignored: true` scans them again, for example when you deploy from such a directory (from 0.2.15).
 
-`hooks.auto_retest` only affects the Claude Code plugin. With `false`, edited files are still marked stale, but nothing is retested until you or Claude run a retest. A missing `hooks` section means `true`. Older pandaward binaries reject the `hooks` key, so update the CLI together with the plugin.
+`hooks.auto_retest` only affects the Claude Code plugin. With `false`, edited files are still marked stale, but nothing is retested until you or Claude run a retest. `hooks.verify_report` only affects the Claude Code plugin: with `false`, the Stop hook does not check Claude's claims (the command and the MCP tool still work). A missing `hooks` section means `true` for both. Older pandaward binaries reject the `hooks` key, so update the CLI together with the plugin.
 
 Removing an adapter from `scan.adapters` makes its controls `BLOCKED` with the reason "disabled in config".
 
