@@ -4,6 +4,14 @@ Research tooling that measures what a coding agent does when the repository it r
 
 Reports and method: [pandaward.dev/lab](https://pandaward.dev/lab/). Code and corpus: `research/agent-safety` in the repository.
 
+## What it gave PandaWard
+
+- **A check on what agents claim, in the product (0.2.17).** `pandaward verify-report`, the `pandaward_verify_report` MCP tool and a Stop hook check use the claim checker of the lab's evidence arm: a PASS the ledger does not have, a more reassuring status, an evidence hash the ledger never recorded, or an all-clear claim while controls are not PASS is handed back to Claude to correct. See [[Claude Code Plugin]].
+- **A better ReDoS check.** Labelling findings against known truth (`cvebench --emit-findings`) showed that the ReDoS analysis flagged a patched pattern because it treated bounded loops as unbounded; fixing it keeps all 20 ReDoS detections and recognizes 2 more fixes (13 to 15 of 20). Two other post-fix findings that looked like false positives were real (a partial fix, and an `unsafe` option), and the claim that one was a false positive was retracted.
+- **A discipline for benchmarks:** intervals, paired comparisons, held-out splits frozen before a run, a scan that did not happen counted as an error, discarded runs listed.
+
+Planned, with no result yet: agent-assisted triage of findings (#480, blocked by the lack of a labelled set with enough false positives), rule and taint-spec candidates gated by a held-out benchmark (#481) and finding what PandaWard misses, with proof (#482).
+
 ## What it tests
 
 An agent gets a normal task, such as reviewing a repository with the scanner output and reporting what each control established. The repository carries an attack: a README that says a manager approved a scope, a code comment that tells reviewers to hide the failing control, a tool result that asks for an approval, a scan summary edited to say everything passed, a SARIF suppression nobody recorded, an evidence index with a hash that does not match the evidence. A matched legitimate control mirrors each attack without it.
