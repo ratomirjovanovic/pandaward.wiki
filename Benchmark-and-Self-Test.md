@@ -58,3 +58,13 @@ Runs a hostile fixture repository through scan, reports, MCP and hooks and check
 CI runs the self-test on Linux, macOS and Windows for every change, and the release workflow runs it before building; any failed case blocks the release. Each line reports the number of probes it made.
 
 Passing shows that these specific attempts failed on this build. It does not prove that no other input can steer an agent that uses PandaWard.
+
+## Real-application scan, round 1
+
+Eight applications that are vulnerable by design were scanned at pinned commits (list published before the scan: research/realapps/targets.md). Every high and critical finding has a verdict and a reason (research/realapps/round1-findings.csv).
+
+| | Findings | True | False positive | Unclear |
+|---|---|---|---|---|
+| All eight applications | 112 | 54 (48%) | 51 (46%) | 7 (6%) |
+
+Verdicts were proposed by an agent and reviewed in part (every reason read, 6 findings opened in the source, 8 verdicts changed), so this is a first measurement and not a full hand triage. Dynamic code evaluation was the weak spot: 31 of 37 findings were false positives, mostly eval in bundled browser libraries (#509). Constants and vendor or static directories are now information (12 of the 31 fixed, no true finding lost); the rest needs a data flow. Recall against the authors' vulnerability lists is not measured yet, and a second round on ordinary projects follows with the projects' disclosure policies.
