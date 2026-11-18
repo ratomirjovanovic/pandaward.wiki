@@ -39,6 +39,17 @@ Semgrep and Opengrep above run PandaWard's bundled rules, which compares the eng
 
 PandaWard counts what a scan reports: built-in heuristics, the taint engine and the bundled rules on Opengrep. The built-in heuristics score near 0 on Java and Python because they are single-line patterns that cannot tell a vulnerable case from its safe twin; the [[Taint Engine]], also built in, reaches 1.000 on both without Opengrep or Semgrep. Per-category numbers and where PandaWard is still weak: [`docs/BENCHMARKS.md`](https://github.com/ratomirjovanovic/pandaward/blob/main/docs/BENCHMARKS.md).
 
+### Independent measurement: Snyk VulnBench 2.0
+
+The OWASP Benchmarks above were used while the engines were built, so they are development benchmarks. The first measurement on code the engines never saw is Snyk VulnBench 2.0 (dataset 2.0.0): 108 attacker-reachable vulnerabilities in 20 real applications in Go, Python, JavaScript, TypeScript and Java. The protocol was published and merged before the run, the engine was frozen at the tag `vulnbench2-freeze`, and the run was done once on 18 November 2026.
+
+| Configuration | References located | Right weakness class |
+|---|---|---|
+| Built-in only | 55 of 108 (51%, 95% interval 42% to 60%) | 51 |
+| Default, with Semgrep 1.182.1 installed | 54 of 108 | 50 |
+
+By language, built-in: Python 27 of 34, Java 8 of 12, JavaScript and TypeScript 11 of 30, Go 9 of 32. Go has no taint front end, so only line rules find anything. Six weakness classes (template injection, mass assignment, improper type validation, IDOR and, thinly, prototype pollution and ReDoS) are largely outside the rules. A location counts when a finding is within 2 lines of the reference's sink; that is looser than the suite's own rule, and the reference set comes from a commercial engine, so findings that are real and not in it are not rewarded. Two references are lost in the default configuration because a Semgrep taint rule replaces a built-in line rule and reports nothing near the sink; that defect is open. Protocol, per-reference results and limits: [research/vulnbench](https://github.com/ratomirjovanovic/pandaward/tree/main/research/vulnbench).
+
 ## `pandaward selftest`
 
 Runs a hostile fixture repository through scan, reports, MCP and hooks and checks that repository text could not steer PandaWard:
