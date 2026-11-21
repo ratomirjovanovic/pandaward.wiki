@@ -50,6 +50,12 @@ The OWASP Benchmarks above were used while the engines were built, so they are d
 
 By language, built-in: Python 27 of 34, Java 8 of 12, JavaScript and TypeScript 11 of 30, Go 9 of 32. Go has no taint front end, so only line rules find anything. Six weakness classes (template injection, mass assignment, improper type validation, IDOR and, thinly, prototype pollution and ReDoS) are largely outside the rules. A location counts when a finding is within 2 lines of the reference's sink; that is looser than the suite's own rule, and the reference set comes from a commercial engine, so findings that are real and not in it are not rewarded. Two references are lost in the default configuration because a Semgrep taint rule replaces a built-in line rule and reports nothing near the sink; that defect is open. Protocol, per-reference results and limits: [research/vulnbench](https://github.com/ratomirjovanovic/pandaward/tree/main/research/vulnbench).
 
+### More independent measurements (0.2.18)
+
+- **GitHub Advisory fix commits for Python, Java and Go** (90 advisories, protocol published before the run): PandaWard built-in located 7 (8%, 95% interval 4% to 15%); Semgrep OSS with its default, security-audit and language packs located 16 (18%); both 6, only PandaWard 1, only Semgrep 10. Most misses on both sides are missing checks (a Jenkins form handler without `@POST` or a permission check) and stored values used as paths, which no taint rule sees. Results and limits: `research/advisorybench/RESULTS.md`.
+- **Ordinary open-source applications** (19 projects, 271 high and critical findings with verdicts by reviewers and a spot check): 3 true (TLS verification switched off), 268 false positives. The false positives are dynamic SQL with validated names, intended eval and shell in agent tools, validators the rules do not know, and constant-prefix redirects; each becomes an issue with the cases as regression tests. Results: `research/realapps/round2.md`.
+- **More metrics**: the OWASP tables also give precision, recall, F1, false positives per KLOC, scan time and (with `--memory`) peak memory per engine; the CVE table gives scan time per CVE; CodeQL with its default queries is a row on the Python benchmark.
+
 ## `pandaward selftest`
 
 Runs a hostile fixture repository through scan, reports, MCP and hooks and checks that repository text could not steer PandaWard:

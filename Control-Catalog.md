@@ -65,6 +65,7 @@ Control titles are narrow on purpose: `PASS` means exactly what the title says a
 | `F-001` | F | manual | Business invariants for money and entitlement flows documented and reviewed | `payments` |  |
 | `F-002` | F | runtime | Idempotency and double-processing tested with synthetic fixtures | `payments` | CWE-362 |
 | `G-001` | G | static | Webhook handlers verify a signature before acting on the payload | `webhooks` | CWE-345 |
+| `G-003` | G | static | API responses return selected fields, not whole database rows | `code` | CWE-213, API3:2023 |
 | `G-002` | G | runtime | Runtime API authorization matches the declared contract | `web` | API1:2023, API3:2023 |
 | `H-001` | H | static | No raw HTML injection sinks (innerHTML, dangerouslySetInnerHTML, v-html, |safe) | `code` | CWE-79 |
 | `H-002` | H | static | CORS is not configured as wildcard together with credentials | `web` | CWE-942 |
