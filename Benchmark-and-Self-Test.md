@@ -85,3 +85,15 @@ Eight applications that are vulnerable by design were scanned at pinned commits 
 | All eight applications | 112 | 54 (48%) | 51 (46%) | 7 (6%) |
 
 Verdicts were proposed by an agent and reviewed in part (every reason read, 6 findings opened in the source, 8 verdicts changed), so this is a first measurement and not a full hand triage. Dynamic code evaluation was the weak spot: 31 of 37 findings were false positives, mostly eval in bundled browser libraries (#509). Constants, vendor or static directories, packed files, text built from numbers, properties set only to safe values and the legacy `eval("fn('" + x + "')")` call idiom are now lowered (information, or low for the idiom); a rescan of the same eight applications leaves 2 findings on one line of the 31 and keeps every true one (#509 stays open for a data-flow check). Recall was checked on two of the eight against the authors' own lists (pygoat's 21 labs, WebGoat's lessons): 8 of 21 pygoat labs and 5 of about 70 WebGoat lessons have a code-level finding. The check found a bug that hid most Python files from the taint engine (#517, fixed) and an XXE gap (#519, fixed); the WebGoat misses are old Servlet code whose input accessor is not a known source, and the other six applications are not checked yet (research/realapps/round1.md). A second round on ordinary projects follows with the projects' disclosure policies.
+
+## Real-application scan, round 2
+
+Nineteen ordinary, maintained open-source applications (Go, Python, JavaScript, TypeScript, Java) were scanned at pinned commits with the built-in adapters only (list published before the scan: research/realapps/targets-round2.md). Every high and critical finding (271) has a verdict and a reason (research/realapps/round2-findings.csv).
+
+| | Findings | True | False positive |
+|---|---|---|---|
+| All nineteen applications | 271 | 3 (1.1%) | 268 (98.9%) |
+
+The three true findings are TLS certificate verification switched off (two in LDAP connections of one application, one in the SMTP transport of another). They are hardening issues that need a network position. Most false positives were SQL text built from validated names and bound values, eval and shell calls that are the intended feature of agent tools, TLS verification an administrator chose, and redirects the engine could not see were safe. Verdicts rest on reading the source by reviewers; the pattern-rule verdicts were not rechecked one by one.
+
+After the fixes that came from this scan (#589 to #599) a rescan of the same applications reports 153 high and critical findings: 150 false positives and the same 3 true ones. SQL went from 117 to 50, TLS from 19 to 7, Python eval and exec from 16 to 5. Path traversal, deserialization with yaml.FullLoader, constant shell commands in Go and the JavaScript SQL flows are unchanged. The fixes were written from these findings, so this shows the clusters are fixed, not that precision is better on code the engines have not seen. Details: research/realapps/round2.md.
