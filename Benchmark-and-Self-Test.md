@@ -97,3 +97,15 @@ Nineteen ordinary, maintained open-source applications (Go, Python, JavaScript, 
 The three true findings are TLS certificate verification switched off (two in LDAP connections of one application, one in the SMTP transport of another). They are hardening issues that need a network position. Most false positives were SQL text built from validated names and bound values, eval and shell calls that are the intended feature of agent tools, TLS verification an administrator chose, and redirects the engine could not see were safe. Verdicts rest on reading the source by reviewers; the pattern-rule verdicts were not rechecked one by one.
 
 After the fixes that came from this scan (#589 to #599) a rescan of the same applications reports 153 high and critical findings: 150 false positives and the same 3 true ones. SQL went from 117 to 50, TLS from 19 to 7, Python eval and exec from 16 to 5. Path traversal, deserialization with yaml.FullLoader, constant shell commands in Go and the JavaScript SQL flows are unchanged. The fixes were written from these findings, so this shows the clusters are fixed, not that precision is better on code the engines have not seen. Details: research/realapps/round2.md.
+
+
+## Real-application scan, round 3
+
+Sixteen more ordinary, maintained open-source applications (Go, Python, JavaScript, TypeScript), none of them used to write a fix, scanned on GitHub Actions at pinned commits by the manual `realapps` workflow: PandaWard built-in only, and Semgrep with its public `p/default` rules (list and rule published before the scan: research/realapps/targets-round3.md; method, totals and limits: research/realapps/round3.md).
+
+| | Findings judged | True | False positive | Unclear |
+|---|---|---|---|---|
+| PandaWard, high and critical | 316 | 19 (6.0%) | 296 (93.7%) | 1 |
+| Semgrep `p/default`, ERROR | 262 | 10 (3.8%) | 252 (96.2%) | 0 |
+
+Verdicts were written by seven reviewers (language-model agents) reading the source at the pinned commit, with a spot check: 18 false positive verdicts drawn at random, the code of 9 read, all 9 correct. 147 of the 316 PandaWard verdicts and 171 of the 262 Semgrep verdicts rest on a representative read of a group of equal matches, and are marked as such. The true findings of Semgrep are all hardening items (containers that run as root, a CI step that pipes a script into a shell). The true findings of PandaWard are reported to the maintainers first, so this page gives totals only; the verdict file is published after that. Round 2 was 268 of 271 false positives on other applications before the fixes; the applications differ, so this is not a measure of improvement. Recall is not measured.
